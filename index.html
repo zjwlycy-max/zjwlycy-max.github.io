@@ -32,7 +32,7 @@ a{color:var(--green)}
 /* hero */
 .hero{padding:52px 0 40px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--amber);margin:0 0 14px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:#8A5208;margin:0 0 14px}
 .hero h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:700}
 .hero h1 em{font-style:normal;color:var(--green);box-shadow:inset 0 -0.32em 0 var(--amber-soft)}
 .lede{font-size:1.15rem;color:var(--muted);margin:18px 0 24px;max-width:34em}
@@ -87,7 +87,7 @@ section.cat{padding:44px 0 8px;scroll-margin-top:76px}
 .price small{display:block;font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
 .buy{background:var(--amber);color:#241703;text-decoration:none;font-weight:800;
   padding:11px 18px;border-radius:999px;font-size:.95rem;white-space:nowrap}
-.buy:hover{background:#C67A15;color:#fff}
+.buy:hover{background:#C67A15;color:#241703}
 .featured{grid-column:1/-1}
 @media(min-width:760px){
   .featured{flex-direction:row}
@@ -136,8 +136,12 @@ footer .brand{font-size:1.25rem}
   html{scroll-behavior:auto}
   .card{transition:none}
 }
+.card img.proof{aspect-ratio:auto;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.card:has(img.proof){border:2px solid var(--green);box-shadow:0 10px 26px rgba(20,53,39,.16)}
+.card:has(img.proof) .tag{background:var(--green);color:#fff}
+.see-inside{font-weight:700;font-size:.95rem}
 </style>
-</head>
+<!-- ANALYTICS PLACEHOLDER: after GoatCounter signup (see 打磨-20261223/统计方案.md), insert the official script tag here with the real site code. Do not invent a code. --></head>
 <body>
 
 <header class="topbar">
@@ -175,7 +179,7 @@ footer .brand{font-size:1.25rem}
     <div class="hero-visual">
       <img src="assets/home-services-bundle.jpg" width="960" height="760" fetchpriority="high"
            alt="Covers of the five PlainTools solo operator kits: lawn care, house cleaning, mobile detailing, pressure washing and junk removal">
-      <p class="hero-note"><b>Start with the bundle:</b> five home-service kits, US$39 once — less than one underpriced job.</p>
+      <p class="hero-note"><b>Start with the bundle:</b> five home-service kits, US$39 once, no subscription.</p>
     </div>
   </div>
 </div>
@@ -258,11 +262,12 @@ footer .brand{font-size:1.25rem}
       </article>
 
       <article class="card">
-        <img src="assets/lawn-care.jpg" width="480" height="442" loading="lazy" alt="Lawn Care Solo Operator Kit cover">
+        <img class="proof" src="assets/inside-lawn-care.png" width="480" height="442" loading="lazy" alt="Inside the Lawn Care kit: pricing check with drive time">
         <div class="card-body">
           <span class="tag">Excel · Google Sheets</span>
           <h3>Lawn Care Solo Operator Kit</h3>
           <p class="pain">Rain skips, gate codes and who still owes you — in your head?</p>
+          <a class="see-inside" href="lawn-care-kit.html">See inside: Pricing Check →</a>
           <ul class="includes">
             <li>Clients, routes and job log in one workbook</li>
             <li>Pricing check before you quote</li>
@@ -276,11 +281,12 @@ footer .brand{font-size:1.25rem}
       </article>
 
       <article class="card">
-        <img src="assets/house-cleaning.jpg" width="480" height="442" loading="lazy" alt="House Cleaning Solo Operator Kit cover">
+        <img class="proof" src="assets/inside-house-cleaning.png" width="480" height="442" loading="lazy" alt="Inside the House Cleaning kit: pricing check with drive and supplies">
         <div class="card-body">
           <span class="tag">Excel · Google Sheets</span>
           <h3>House Cleaning Solo Operator Kit</h3>
           <p class="pain">Flat prices that stop paying once you count the drive?</p>
+          <a class="see-inside" href="house-cleaning-kit.html">See inside: $180 clean → $56.67/hr worked example →</a>
           <ul class="includes">
             <li>Recurring clients and visit log</li>
             <li>Pricing check including travel time</li>
@@ -326,11 +332,12 @@ footer .brand{font-size:1.25rem}
     <div class="grid">
 
       <article class="card">
-        <img src="assets/home-daycare.jpg" width="480" height="442" loading="lazy" alt="Home Daycare Provider Kit cover">
+        <img class="proof" src="assets/inside-home-daycare.png" width="480" height="442" loading="lazy" alt="Inside the Home Daycare kit: tuition balance per family">
         <div class="card-body">
           <span class="tag">Excel · Google Sheets</span>
           <h3>Home Daycare Provider Kit</h3>
           <p class="pain">Chasing tuition and late pickups from memory?</p>
+          <a class="see-inside" href="home-daycare-kit.html">See inside: Tuition sheet →</a>
           <ul class="includes">
             <li>Attendance with automatic hours and late-pickup flags</li>
             <li>Tuition charged / paid / balance per family</li>
@@ -362,15 +369,16 @@ footer .brand{font-size:1.25rem}
       </article>
 
       <article class="card">
-        <img src="assets/str-host.jpg" width="480" height="442" loading="lazy" alt="Short-Term Rental Host Kit cover">
+        <img class="proof" src="assets/inside-str-host.png" width="480" height="442" loading="lazy" alt="Inside the STR Host kit: occupancy, ADR, RevPAR dashboard">
         <div class="card-body">
           <span class="tag">Excel · Google Sheets</span>
           <h3>Short-Term Rental Host Kit</h3>
-          <p class="pain">Turnover day chaos and the same guest questions, again?</p>
+          <p class="pain">Payouts look fine — but what did the place actually make after cleaning and empty nights?</p>
+          <a class="see-inside" href="str-host-kit.html">See inside: profit Dashboard →</a>
           <ul class="includes">
-            <li>Host workbook plus turnover checklist</li>
-            <li>12 ready-to-send guest messages</li>
-            <li>Complete edition US$29.99 · Not affiliated with Airbnb or Vrbo</li>
+            <li>Profit dashboard: occupancy, ADR, RevPAR, net profit</li>
+            <li>Turnovers, cleaner pay and restock flags</li>
+            <li>Turnover checklist · Complete edition with 12 guest messages US$29.99 · Not affiliated with Airbnb or Vrbo</li>
           </ul>
           <div class="card-foot">
             <span class="price">US$19.99<small>ONE-TIME</small></span>
@@ -439,11 +447,12 @@ footer .brand{font-size:1.25rem}
     <div class="grid">
 
       <article class="card">
-        <img src="assets/cottage-bakery.svg" width="480" height="442" loading="lazy" alt="Cottage Bakery Price and Order Kit cover">
+        <img class="proof" src="assets/inside-cottage-bakery.png" width="480" height="442" loading="lazy" alt="Inside the Cottage Bakery kit: cost and suggested price per cookie">
         <div class="card-body">
           <span class="tag">Excel · Google Sheets</span>
           <h3>Cottage Bakery Price &amp; Order Kit</h3>
           <p class="pain">Pricing cakes by ingredient cost — and forgetting your decorating hours?</p>
+          <a class="see-inside" href="cottage-bakery-kit.html">See inside: Products sheet →</a>
           <ul class="includes">
             <li>Recipe cost from pack prices, per cookie or slice</li>
             <li>Your time counted into every quote</li>
@@ -592,7 +601,7 @@ footer .brand{font-size:1.25rem}
     <div class="steps">
       <div class="step">
         <span class="num">1</span>
-        <h3>Order &amp; download</h3>
+        <h3>Order by email</h3>
         <p>Order by email and we reply with a secure payment link. Once payment is confirmed,
            your file is sent digitally — nothing is shipped.</p>
       </div>
@@ -717,6 +726,9 @@ document.querySelectorAll("[data-buy]").forEach(function (btn) {
     btn.rel = "noopener";
   }
 });
+// Pass campaign tags through to the landing pages so attribution survives the click.
+(function(){var q=new URLSearchParams(location.search);var p=["utm_source","utm_medium","utm_campaign","utm_content"].filter(function(k){return q.get(k)}).map(function(k){return k+"="+encodeURIComponent(q.get(k))}).join("&");
+if(p){document.querySelectorAll("a.see-inside").forEach(function(a){a.href=a.href+(a.href.indexOf("?")>-1?"&":"?")+p})}})();
 // Carry campaign tags into order emails so inquiries can be attributed.
 (function(){var q=new URLSearchParams(location.search);var tags=["utm_source","utm_medium","utm_campaign","utm_content"].filter(function(k){return q.get(k)}).map(function(k){return k+"="+q.get(k)}).join(" ");
 if(tags){document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.href=a.href+(a.href.indexOf("?")>-1?"&":"?")+"body="+encodeURIComponent("Campaign: "+tags)})}})();
