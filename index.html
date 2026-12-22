@@ -48,8 +48,8 @@ a{color:var(--green)}
 .hero-visual{position:relative}
 .hero-visual img{width:100%;height:auto;display:block;border-radius:var(--radius);
   box-shadow:0 18px 40px rgba(23,35,28,.18)}
-.hero-note{position:absolute;left:14px;bottom:14px;background:#fff;border:1px solid var(--line);
-  border-radius:10px;padding:10px 14px;font-size:.9rem;box-shadow:0 8px 20px rgba(23,35,28,.15);max-width:85%}
+.hero-note{position:static;margin:10px 0 0;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;font-size:.9rem;box-shadow:0 8px 20px rgba(23,35,28,.15);max-width:none}
 .hero-note b{color:var(--green)}
 .cell-demo{background:var(--yellow);border:1px solid #E5D27A;border-radius:4px;padding:0 6px;font-weight:700}
 
@@ -72,7 +72,6 @@ section.cat{padding:44px 0 8px;scroll-margin-top:76px}
   display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,35,28,.12)}
 .card img{width:100%;height:auto;aspect-ratio:480/442;object-fit:cover;object-position:top;display:block}
-.featured img{aspect-ratio:960/760}
 .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .tag{align-self:flex-start;background:var(--amber-soft);color:#7A4D08;font-size:.78rem;font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
@@ -88,13 +87,6 @@ section.cat{padding:44px 0 8px;scroll-margin-top:76px}
 .buy{background:var(--amber);color:#241703;text-decoration:none;font-weight:800;
   padding:11px 18px;border-radius:999px;font-size:.95rem;white-space:nowrap}
 .buy:hover{background:#C67A15;color:#241703}
-.featured{grid-column:1/-1}
-@media(min-width:760px){
-  .featured{flex-direction:row}
-  .featured img{width:46%;aspect-ratio:auto;height:100%}
-  .featured .card-body{justify-content:center;padding:28px}
-  .featured h3{font-size:1.6rem}
-}
 .order-note{color:var(--muted);font-size:.95rem;margin:18px 0 0}
 
 /* how it works */
@@ -136,6 +128,7 @@ footer .brand{font-size:1.25rem}
   html{scroll-behavior:auto}
   .card{transition:none}
 }
+.card img.contain{aspect-ratio:auto;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
 .card img.proof{aspect-ratio:auto;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
 .card:has(img.proof){border:2px solid var(--green);box-shadow:0 10px 26px rgba(20,53,39,.16)}
 .card:has(img.proof) .tag{background:var(--green);color:#fff}
@@ -177,9 +170,9 @@ footer .brand{font-size:1.25rem}
       </ul>
     </div>
     <div class="hero-visual">
-      <img src="assets/home-services-bundle.jpg" width="960" height="760" fetchpriority="high"
-           alt="Covers of the five PlainTools solo operator kits: lawn care, house cleaning, mobile detailing, pressure washing and junk removal">
-      <p class="hero-note"><b>Start with the bundle:</b> five home-service kits, US$39 once, no subscription.</p>
+      <img src="assets/inside-house-cleaning.png" width="1489" height="824" fetchpriority="high"
+           alt="Inside the House Cleaning kit: pricing check counting drive time and supplies">
+      <p class="hero-note"><b>Start with House Cleaning:</b> three editions from US$10, up to US$24 once, no subscription.</p>
     </div>
   </div>
 </div>
@@ -206,24 +199,6 @@ footer .brand{font-size:1.25rem}
     </div>
     <div class="grid">
 
-      <article class="card featured">
-        <img src="assets/home-services-bundle.jpg" width="960" height="760" loading="lazy"
-             alt="The five solo operator kit covers included in the bundle">
-        <div class="card-body">
-          <span class="tag">Best value · 5 kits</span>
-          <h3>Solo Home Services Bundle</h3>
-          <p class="pain">Running more than one service — or thinking of adding one?</p>
-          <ul class="includes">
-            <li>Five operator kits: lawn care, house cleaning (Complete edition), mobile car detailing, pressure washing, junk removal</li>
-            <li>Clients, job logs and pricing checks in every kit</li>
-            <li>Message scripts for quotes, reminders and reviews</li>
-          </ul>
-          <div class="card-foot">
-            <span class="price">US$39<small>ONE-TIME · DIGITAL DELIVERY</small></span>
-            <a class="buy" data-buy="solo-home-services-bundle" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Solo%20Home%20Services%20Bundle%20(US%2439)">Order by email</a>
-          </div>
-        </div>
-      </article>
 
       <article class="card">
         <img src="assets/pressure-washing.jpg" width="480" height="442" loading="lazy" alt="Pressure Washing Solo Operator Kit cover">
@@ -317,6 +292,25 @@ footer .brand{font-size:1.25rem}
         </div>
       </article>
 
+
+      <article class="card">
+        <img class="contain" src="assets/home-services-bundle.jpg" width="960" height="760" loading="lazy"
+             alt="The five solo operator kit covers included in the bundle">
+        <div class="card-body">
+          <span class="tag">Add-on · 5 kits</span>
+          <h3>Solo Home Services Bundle</h3>
+          <p class="pain">Running more than one service — or thinking of adding one?</p>
+          <ul class="includes">
+            <li>Five operator kits: lawn care, house cleaning (Complete edition), mobile car detailing, pressure washing, junk removal</li>
+            <li>Clients, job logs and pricing checks in every kit</li>
+            <li>Message scripts for quotes, reminders and reviews</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$39<small>ONE-TIME · DIGITAL DELIVERY</small></span>
+            <a class="buy" data-buy="solo-home-services-bundle" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Solo%20Home%20Services%20Bundle%20(US%2439)">Order by email</a>
+          </div>
+        </div>
+      </article>
     </div>
     <p class="order-note">Ordering is simple: tap <b>Order by email</b> and we reply with a secure payment
       link. Your file is sent digitally once payment is confirmed.</p>
