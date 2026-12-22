@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Sitter Rate Checker — what does your price really pay per hour? (Free)</title>
+<meta name="description" content="Free calculator for dog walkers and pet sitters: count travel and admin time, see your true hourly pay, and find a price that pays you fairly. No sign-up.">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f6f3ec;color:#223}main{max-width:680px;margin:auto;padding:24px 18px 48px}h1{font-size:28px;line-height:1.2}.card{background:#fff;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px #0001}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:11px;font-size:17px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}.big{font-size:34px;font-weight:800;color:#2e6b5e}.warn{color:#b00020;font-weight:700}small{color:#555}button{width:100%;padding:13px;font-size:17px;border:0;border-radius:9px;background:#2e6b5e;color:#fff;font-weight:700}button:disabled{background:#999}</style></head>
+<body><main>
+<h1>What does your pet-sitting price <em>really</em> pay per hour?</h1>
+<p>A $25 walk is not $25 an hour once travel, messages and key handovers count. Put your real numbers in — nothing is sent anywhere, it calculates on this page.</p>
+<div class="card">
+<label>Visit / walk minutes <input id="visit" type="number" value="60" min="1"></label>
+<label>Travel + messages + admin minutes (round trip) <input id="travel" type="number" value="30" min="0"></label>
+<label>Your costs per booking ($) — fuel, bags, platform fee <input id="cost" type="number" value="3" min="0" step="0.5"></label>
+<label>Price you charge now ($) <input id="price" type="number" value="25" min="0" step="0.5"></label>
+<label>Pay you want per hour ($) <input id="want" type="number" value="25" min="1" step="0.5"></label>
+<label>Holiday / weekend uplift (%) <input id="uplift" type="number" value="25" min="0"></label>
+</div>
+<div class="card" aria-live="polite">
+<p>Your current price really pays:</p><div class="big" id="real">$14.67 / hour</div>
+<p id="verdict"></p>
+<p>Price that pays your target rate: <strong id="suggested">$40.50</strong><br>
+Holiday / weekend version: <strong id="holiday">$50.63</strong></p>
+<small>Formula: (price − costs) ÷ all minutes × 60. Suggested price = target pay × all minutes ÷ 60 + costs. Check against local market rates before quoting — this is a calculator, not pricing advice.</small>
+</div>
+<div class="card"><h2>Want the whole system?</h2>
+<p>The Pet Sitter &amp; Dog Walker Business Kit tracks bookings, unpaid balances (in red, at the top), client/pet details, vet and key info, expenses, and copy-paste payment-reminder messages — one payment, no monthly software.</p>
+<p><a href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Pet%20Sitter%20%26%20Dog%20Walker%20Business%20Kit%20(US%2419.99)" style="display:inline-block;background:#2e6b5e;color:#fff;font-weight:700;padding:13px 24px;border-radius:9px;text-decoration:none">Order the full kit by email — US$19.99</a></p>
+<small>We reply with a secure payment link; your file is sent digitally once payment is confirmed. This free checker stays free.</small></div>
+<p><small>PlainTools · Free tool, no sign-up · Your numbers never leave your browser.</small></p>
+<p><small><a href="index.html">← All PlainTools kits</a></small></p></main><script>
+const $=id=>document.getElementById(id);
+function calc(){const v=+$('visit').value||0,t=+$('travel').value||0,c=+$('cost').value||0,p=+$('price').value||0,w=+$('want').value||0,u=+$('uplift').value||0;
+const mins=v+t; if(mins<=0)return;
+const real=(p-c)/mins*60, sug=w*mins/60+c, hol=sug*(1+u/100);
+$('real').textContent='$'+real.toFixed(2)+' / hour';
+$('suggested').textContent='$'+sug.toFixed(2); $('holiday').textContent='$'+hol.toFixed(2);
+$('verdict').innerHTML=real<w?'<span class="warn">Below your target.</span> Travel and admin are eating '+(100*(1-real/w)).toFixed(0)+'% of it.':'At or above your target — nice. Keep an eye on travel time as you add clients.';}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
