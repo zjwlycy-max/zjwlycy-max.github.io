@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlainTools — Excel Templates That Price the Job and Track the Money</title>
+<meta name="description" content="Ready-to-use Excel and Google Sheets kits for solo home-service operators, hosts, carers, resellers and small shops. One-time prices in USD, no subscription, instant digital download.">
+<style>
+:root{
+  --paper:#FAF7F0; --card:#FFFFFF; --ink:#17231C; --muted:#4C5A50;
+  --green:#1E4D3A; --green-dark:#143527; --amber:#D98A1F; --amber-soft:#F7E8CF;
+  --line:#E3DCCB; --yellow:#FFF3B8; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+.topbar{background:var(--green-dark);color:#F3EFE2}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.01em}
+.brand span{color:var(--amber)}
+.topbar nav a{color:#E9E2CE;text-decoration:none;font-size:.95rem;margin-left:20px}
+.topbar nav a:hover{color:#fff;text-decoration:underline}
+
+/* hero */
+.hero{padding:52px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700;color:var(--amber);margin:0 0 14px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--green);box-shadow:inset 0 -0.32em 0 var(--amber-soft)}
+.lede{font-size:1.15rem;color:var(--muted);margin:18px 0 24px;max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;
+  padding:13px 22px;border-radius:999px;border:2px solid var(--green);font-size:1rem}
+.btn:hover{background:var(--green-dark)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.ghost:hover{background:var(--amber-soft)}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line);
+  list-style:none;font-size:.95rem;color:var(--muted)}
+.trust-row b{color:var(--ink)}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;height:auto;display:block;border-radius:var(--radius);
+  box-shadow:0 18px 40px rgba(23,35,28,.18)}
+.hero-note{position:absolute;left:14px;bottom:14px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;font-size:.9rem;box-shadow:0 8px 20px rgba(23,35,28,.15);max-width:85%}
+.hero-note b{color:var(--green)}
+.cell-demo{background:var(--yellow);border:1px solid #E5D27A;border-radius:4px;padding:0 6px;font-weight:700}
+
+/* category nav */
+.catnav{position:sticky;top:0;z-index:20;background:rgba(250,247,240,.96);border-block:1px solid var(--line);
+  backdrop-filter:blur(4px)}
+.catnav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.catnav .wrap::-webkit-scrollbar{display:none}
+.catnav a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;
+  padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.catnav a:hover{border-color:var(--green);color:var(--green)}
+
+/* sections + cards */
+section.cat{padding:44px 0 8px;scroll-margin-top:76px}
+.cat-head{max-width:44em;margin-bottom:22px}
+.cat-head h2{font-size:clamp(1.6rem,3.4vw,2.1rem)}
+.cat-head p{color:var(--muted);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,35,28,.12)}
+.card img{width:100%;height:auto;aspect-ratio:480/442;object-fit:cover;object-position:top;display:block}
+.featured img{aspect-ratio:960/760}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;background:var(--amber-soft);color:#7A4D08;font-size:.78rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.card h3{font-size:1.22rem}
+.pain{margin:0;color:var(--ink);font-weight:600}
+.includes{margin:0;padding:0;list-style:none;color:var(--muted);font-size:.96rem}
+.includes li{padding-left:22px;position:relative;margin:3px 0}
+.includes li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.card-foot{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-size:1.3rem;font-weight:800}
+.price small{display:block;font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.buy{background:var(--amber);color:#241703;text-decoration:none;font-weight:800;
+  padding:11px 18px;border-radius:999px;font-size:.95rem;white-space:nowrap}
+.buy:hover{background:#C67A15;color:#fff}
+.featured{grid-column:1/-1}
+@media(min-width:760px){
+  .featured{flex-direction:row}
+  .featured img{width:46%;aspect-ratio:auto;height:100%}
+  .featured .card-body{justify-content:center;padding:28px}
+  .featured h3{font-size:1.6rem}
+}
+.order-note{color:var(--muted);font-size:.95rem;margin:18px 0 0}
+
+/* how it works */
+.how{background:var(--green-dark);color:#EFEAD8;margin-top:56px;padding:52px 0}
+.how h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:8px}
+.how .sub{color:#C9D4C6;max-width:42em;margin:0 0 30px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:22px}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  background:var(--amber);color:#241703;font-weight:800;font-size:1.1rem;margin-bottom:12px}
+.step h3{color:#fff;font-size:1.15rem;margin-bottom:6px}
+.step p{margin:0;color:#D8DECF;font-size:.97rem}
+
+/* faq */
+.faq{padding:52px 0 20px;max-width:820px}
+.faq h2{font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:20px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;font-size:1.02rem}
+details p{color:var(--muted);margin:10px 0 2px}
+.disclaimer{color:var(--muted);font-size:.92rem;max-width:820px;padding-bottom:44px}
+
+/* footer */
+footer{background:var(--green-dark);color:#C9D4C6;padding:36px 0 30px;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{color:#EFEAD8}
+footer .brand{font-size:1.25rem}
+.foot-links a{margin-right:18px}
+
+@media(max-width:760px){
+  body{font-size:16px}
+  .hero{padding:34px 0 28px}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .topbar nav a{margin-left:12px;font-size:.9rem}
+  .topbar nav a:nth-child(2){display:none}
+  .brand{font-size:1.3rem}
+  .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Plain<span>Tools</span></a>
+    <nav aria-label="Main">
+      <a href="#home-services">Kits</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Excel &amp; Google Sheets kits · One-time price</p>
+      <h1>Price the job right. <em>Know what you actually made.</em></h1>
+      <p class="lede">PlainTools kits are ready-made spreadsheets for people who work for themselves —
+        lawn care, cleaning, detailing, hosting, daycare, reselling and more. Fill in the
+        <span class="cell-demo">yellow cells</span>, and the formulas work out your quote, your costs
+        and your real profit. No software to install, no monthly subscription.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#home-services">Browse the kits</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="trust-row">
+        <li><b>One-time payment</b> in USD</li>
+        <li><b>Instant download</b> after payment</li>
+        <li><b>Excel &amp; Google Sheets</b></li>
+        <li><b>14-day</b> defective-file refund</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/home-services-bundle.jpg" width="960" height="760" fetchpriority="high"
+           alt="Covers of the five PlainTools solo operator kits: lawn care, house cleaning, mobile detailing, pressure washing and junk removal">
+      <p class="hero-note"><b>Start with the bundle:</b> five home-service kits, US$39 once — less than one underpriced job.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="catnav" aria-label="Product categories">
+  <div class="wrap">
+    <a href="#home-services">Home Services</a>
+    <a href="#care-hosting">Care &amp; Hosting</a>
+    <a href="#money">Money &amp; Reselling</a>
+    <a href="#home-life">Home, Food &amp; Life</a>
+    <a href="#work-shops">Work &amp; Small Shops</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ HOME SERVICES ============ -->
+  <section class="cat" id="home-services">
+    <div class="cat-head">
+      <h2>Home Services</h2>
+      <p>For solo operators who quote on the driveway and do the books at the kitchen table.
+         Every kit tracks clients and jobs, checks your pricing against your real costs,
+         and includes ready-to-send customer messages.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card featured">
+        <img src="assets/home-services-bundle.jpg" width="960" height="760" loading="lazy"
+             alt="The five solo operator kit covers included in the bundle">
+        <div class="card-body">
+          <span class="tag">Best value · 5 kits</span>
+          <h3>Solo Home Services Bundle</h3>
+          <p class="pain">Running more than one service — or thinking of adding one?</p>
+          <ul class="includes">
+            <li>Five operator kits: lawn care, house cleaning, mobile car detailing, pressure washing, junk removal</li>
+            <li>Clients, job logs and pricing checks in every kit</li>
+            <li>Message scripts for quotes, reminders and reviews</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$39<small>ONE-TIME · INSTANT DOWNLOAD</small></span>
+            <a class="buy" data-buy="solo-home-services-bundle" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Solo%20Home%20Services%20Bundle%20(US%2439)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/pressure-washing.jpg" width="480" height="442" loading="lazy" alt="Pressure Washing Solo Operator Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Pressure Washing Solo Operator Kit</h3>
+          <p class="pain">Quoting by gut feel, then wondering where the day went?</p>
+          <ul class="includes">
+            <li>Quote by area and storeys, with a minimum charge</li>
+            <li>Chemical and fuel costs per job</li>
+            <li>Your real hourly rate after costs</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$17<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="pressure-washing-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Pressure%20Washing%20Solo%20Operator%20Kit%20(US%2417)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/junk-removal.jpg" width="480" height="442" loading="lazy" alt="Junk Removal Solo Operator Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Junk Removal Solo Operator Kit</h3>
+          <p class="pain">One heavy load and a dump fee can eat the whole job.</p>
+          <ul class="includes">
+            <li>Load-based quoting, stairs and heavy-item fees</li>
+            <li>Dump fees by weight built into the price</li>
+            <li>Profit per job, not just revenue</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$19<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="junk-removal-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Junk%20Removal%20Solo%20Operator%20Kit%20(US%2419)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/lawn-care.jpg" width="480" height="442" loading="lazy" alt="Lawn Care Solo Operator Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Lawn Care Solo Operator Kit</h3>
+          <p class="pain">Rain skips, gate codes and who still owes you — in your head?</p>
+          <ul class="includes">
+            <li>Clients, routes and job log in one workbook</li>
+            <li>Pricing check before you quote</li>
+            <li>Ready-to-send customer messages</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$17<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="lawn-care-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Lawn%20Care%20Solo%20Operator%20Kit%20(US%2417)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/house-cleaning.jpg" width="480" height="442" loading="lazy" alt="House Cleaning Solo Operator Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>House Cleaning Solo Operator Kit</h3>
+          <p class="pain">Flat prices that stop paying once you count the drive?</p>
+          <ul class="includes">
+            <li>Recurring clients and visit log</li>
+            <li>Pricing check including travel time</li>
+            <li>Reminder messages that reduce no-shows</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$17<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="house-cleaning-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20House%20Cleaning%20Solo%20Operator%20Kit%20(US%2417)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/mobile-detailing.jpg" width="480" height="442" loading="lazy" alt="Mobile Car Detailing Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Mobile Car Detailing Kit</h3>
+          <p class="pain">Busy every weekend, but the money doesn't show it?</p>
+          <ul class="includes">
+            <li>Bookings, packages and add-ons</li>
+            <li>Travel costs counted per job</li>
+            <li>Profit dashboard at a glance</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$19<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="mobile-detailing-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Mobile%20Car%20Detailing%20Kit%20(US%2419)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="order-note">Ordering is simple: tap <b>Order by email</b> and we reply with a secure payment
+      link. Your download is delivered instantly once payment is confirmed.</p>
+  </section>
+
+  <!-- ============ CARE & HOSTING ============ -->
+  <section class="cat" id="care-hosting">
+    <div class="cat-head">
+      <h2>Care &amp; Hosting</h2>
+      <p>Attendance, tuition, bookings and turnovers — the paperwork side of looking after
+         children, pets and guests, without another monthly app.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <img src="assets/home-daycare.jpg" width="480" height="442" loading="lazy" alt="Home Daycare Provider Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Home Daycare Provider Kit</h3>
+          <p class="pain">Chasing tuition and late pickups from memory?</p>
+          <ul class="includes">
+            <li>Attendance with automatic hours and late-pickup flags</li>
+            <li>Tuition charged / paid / balance per family</li>
+            <li>Daily notes and parent messages</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$19.99<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="home-daycare-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Home%20Daycare%20Provider%20Kit%20(US%2419.99)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/pet-sitter.jpg" width="480" height="442" loading="lazy" alt="Pet Sitter and Dog Walker Business Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Pet Sitter &amp; Dog Walker Business Kit</h3>
+          <p class="pain">Bookings in texts, payments in your head?</p>
+          <ul class="includes">
+            <li>Clients and pets, bookings, unpaid tracking</li>
+            <li>Expenses and profit dashboard</li>
+            <li>Printable intake form for new clients</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$19.99<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="pet-sitter-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Pet%20Sitter%20%26%20Dog%20Walker%20Business%20Kit%20(US%2419.99)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/str-host.jpg" width="480" height="442" loading="lazy" alt="Short-Term Rental Host Kit cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Short-Term Rental Host Kit</h3>
+          <p class="pain">Turnover day chaos and the same guest questions, again?</p>
+          <ul class="includes">
+            <li>Host workbook plus turnover checklist</li>
+            <li>12 ready-to-send guest messages</li>
+            <li>Complete edition US$29.99 · Not affiliated with Airbnb or Vrbo</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$19.99<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="str-host-kit" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Short-Term%20Rental%20Host%20Kit%20(US%2419.99)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ MONEY ============ -->
+  <section class="cat" id="money">
+    <div class="cat-head">
+      <h2>Money &amp; Reselling</h2>
+      <p>Fees, shipping and slow stock quietly decide whether you made money.
+         These trackers show the real number after every cut.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <img src="assets/reseller.jpg" width="480" height="442" loading="lazy" alt="Reseller Profit Tracker cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Reseller Profit Tracker</h3>
+          <p class="pain">Sold it — but did you actually profit after fees?</p>
+          <ul class="includes">
+            <li>One row per item, from buy to sold</li>
+            <li>Editable platform fee table, net profit and ROI</li>
+            <li>Stale-stock flags so dead inventory stands out</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$19<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="reseller-profit-tracker" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Reseller%20Profit%20Tracker%20(US%2419)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/freelancer.jpg" width="480" height="442" loading="lazy" alt="Freelancer Invoice and Inventory Tracker cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Freelancer Invoice &amp; Inventory Tracker</h3>
+          <p class="pain">Who has paid, who is overdue, what is running low?</p>
+          <ul class="includes">
+            <li>Automatic invoice totals</li>
+            <li>Paid / unpaid / overdue amounts</li>
+            <li>Low-stock warnings before you run out</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$9<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="freelancer-invoice-tracker" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Freelancer%20Invoice%20%26%20Inventory%20Tracker%20(US%249)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ HOME & LIFE ============ -->
+  <section class="cat" id="home-life">
+    <div class="cat-head">
+      <h2>Home, Food &amp; Life</h2>
+      <p>The same plain-spoken maths for the kitchen, the garden and family game night.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <img src="assets/sourdough.jpg" width="480" height="442" loading="lazy" alt="Sourdough Baker's Calculator and Log cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Sourdough Baker's Calculator &amp; Log</h3>
+          <p class="pain">Your starter is water too — is your hydration honest?</p>
+          <ul class="includes">
+            <li>True hydration including starter</li>
+            <li>Batch scaling and cost per loaf</li>
+            <li>Feeding and bake logs</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$12.99<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="sourdough-calculator" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Sourdough%20Baker%27s%20Calculator%20%26%20Log%20(US%2412.99)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/garden.jpg" width="480" height="442" loading="lazy" alt="Garden Sowing Calculator cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Garden Sowing Calculator</h3>
+          <p class="pain">Sowing dates guessed from the seed packet's fine print?</p>
+          <ul class="includes">
+            <li>40 crops in one calculator</li>
+            <li>Enter your last frost date once</li>
+            <li>Indoor and outdoor sowing dates recalculate automatically</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$14.99<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="garden-sowing-calculator" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Garden%20Sowing%20Calculator%20(US%2414.99)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/party-cards.jpg" width="480" height="442" loading="lazy" alt="Party Game Printable Cards cover">
+        <div class="card-body">
+          <span class="tag">Printable PDF</span>
+          <h3>Party Game Printable Cards (60)</h3>
+          <p class="pain">Game night tonight, nothing ready to play?</p>
+          <ul class="includes">
+            <li>60 cards in 5 categories × 12</li>
+            <li>Print, cut and play</li>
+            <li>Ages 8+</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$7<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="party-game-cards" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Party%20Game%20Printable%20Cards%20(US%247)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ WORK & SHOPS ============ -->
+  <section class="cat" id="work-shops">
+    <div class="cat-head">
+      <h2>Work &amp; Small Shops</h2>
+      <p>Planning tools for classrooms and shop counters — filled in once, useful every week.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <img src="assets/teacher.jpg" width="480" height="442" loading="lazy" alt="Teacher Lesson and Classroom Planner cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Teacher Lesson &amp; Classroom Planner</h3>
+          <p class="pain">Lessons, grades and parent notes in three different places?</p>
+          <ul class="includes">
+            <li>Weekly lesson planning</li>
+            <li>Gradebook with automatic averages</li>
+            <li>Attendance percentage and parent contact log</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$12<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="teacher-planner" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Teacher%20Lesson%20%26%20Classroom%20Planner%20(US%2412)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/social-media.jpg" width="480" height="442" loading="lazy" alt="Social Media Content Calendar for Small Shops cover">
+        <div class="card-body">
+          <span class="tag">Excel · Google Sheets</span>
+          <h3>Social Media Content Calendar for Small Shops</h3>
+          <p class="pain">Staring at a blank caption box again?</p>
+          <ul class="includes">
+            <li>90 post prompts for cafes, retail and salons</li>
+            <li>Caption starters you can finish in minutes</li>
+            <li>A calendar you will actually keep up with</li>
+          </ul>
+          <div class="card-foot">
+            <span class="price">US$12<small>ONE-TIME</small></span>
+            <a class="buy" data-buy="social-media-calendar" href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Social%20Media%20Content%20Calendar%20for%20Small%20Shops%20(US%2412)">Order by email</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<!-- ============ HOW IT WORKS ============ -->
+<div class="how" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">No account, no installation, no subscription. If you can type into a spreadsheet,
+       you can use a PlainTools kit — most people are set up in about two minutes.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Order &amp; download</h3>
+        <p>Order by email and we reply with a secure payment link. Once payment is confirmed,
+           your file is delivered by instant download — nothing is shipped.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Fill the yellow cells</h3>
+        <p>Open the workbook in Excel or Google Sheets and start on the START HERE sheet.
+           Yellow cells are yours to fill; grey cells calculate themselves. Sample rows show
+           you exactly what to type.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Quote, track, get paid</h3>
+        <p>Your prices, costs and profit update as you type — so the next quote you send
+           is one you know actually pays.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="faq" id="faq">
+    <h2>Questions, answered plainly</h2>
+
+    <details>
+      <summary>Does it work in Excel and Google Sheets?</summary>
+      <p>Yes. Kits are Excel workbooks that also open in Google Sheets — upload the file to
+         Google Drive and open it with Sheets, or keep it in Excel on your computer.
+         The Party Game cards are a printable PDF instead.</p>
+    </details>
+
+    <details>
+      <summary>How do I receive my kit?</summary>
+      <p>Everything is a digital download. After your payment is confirmed, the file is
+         delivered instantly — no physical product is shipped. Keep the email you ordered
+         with; it is how we find your order if you need help.</p>
+    </details>
+
+    <details>
+      <summary>Is there a subscription?</summary>
+      <p>No. Every price on this page is a one-time payment in USD. The file is yours to
+         keep and use for your own business or household.</p>
+    </details>
+
+    <details>
+      <summary>I'm not good with spreadsheets. Will I manage?</summary>
+      <p>That is who these are built for. Each kit starts with a START HERE sheet, sample
+         rows you can copy, and a simple rule: type in the yellow cells, leave the grey
+         ones alone. No formulas to write.</p>
+    </details>
+
+    <details>
+      <summary>What if the file doesn't work?</summary>
+      <p>If a file is defective, corrupted or materially different from its description,
+         email us within 14 days for a replacement or a refund. Because delivery is instant,
+         change-of-mind refunds aren't offered once a file is downloaded, except where
+         consumer law requires otherwise. See the <a href="refund.html">Refund Policy</a>.</p>
+    </details>
+
+    <details>
+      <summary>Can I share or resell the files?</summary>
+      <p>No — kits are licensed for your personal or internal business use. You may not
+         resell, share or redistribute the files, in whole or in part.</p>
+    </details>
+  </section>
+
+  <p class="disclaimer">Every product is a digital download (Excel / Google Sheets workbook, or
+     printable PDF/CSV where stated). Templates are organisation helpers, not tax, accounting,
+     legal or professional advice. AI-assisted content, formulas checked before listing.
+     Questions before you buy? Email <a href="mailto:zjwlycy@gmail.com">zjwlycy@gmail.com</a> —
+     we reply within 3 business days.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">Plain<span>Tools</span></a>
+      <p>Practical spreadsheets for people who work for themselves.<br>
+         Support: <a href="mailto:zjwlycy@gmail.com">zjwlycy@gmail.com</a></p>
+    </div>
+    <nav class="foot-links" aria-label="Policies">
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CHECKOUT CONFIG — the ONLY place to edit when Dodo approves.
+   Paste each product's Dodo checkout / payment-link URL below.
+   Any product with a URL gets a "Buy — instant download" button
+   pointing at checkout; products left blank keep the honest
+   "Order by email" button. No other page edits needed.
+   ============================================================ */
+var CHECKOUT_LINKS = {
+  "solo-home-services-bundle": "",
+  "pressure-washing-kit": "",
+  "junk-removal-kit": "",
+  "lawn-care-kit": "",
+  "house-cleaning-kit": "",
+  "mobile-detailing-kit": "",
+  "home-daycare-kit": "",
+  "pet-sitter-kit": "",
+  "str-host-kit": "",
+  "reseller-profit-tracker": "",
+  "freelancer-invoice-tracker": "",
+  "sourdough-calculator": "",
+  "garden-sowing-calculator": "",
+  "party-game-cards": "",
+  "teacher-planner": "",
+  "social-media-calendar": ""
+};
+document.querySelectorAll("[data-buy]").forEach(function (btn) {
+  var url = CHECKOUT_LINKS[btn.getAttribute("data-buy")];
+  if (url) {
+    btn.href = url;
+    btn.textContent = "Buy — instant download";
+    btn.rel = "noopener";
+  }
+});
+</script>
+</body>
+</html>
