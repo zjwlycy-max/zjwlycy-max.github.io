@@ -1,0 +1,17 @@
+# PlainTools
+
+> Ready-to-use Excel and Google Sheets kits for solo operators: house cleaning, cottage bakery, home daycare, lawn care, short-term rental hosts. One-time USD prices, no subscription.
+
+## Pages
+- https://tryplaintools.com/
+- https://tryplaintools.com/house-cleaning-kit.html
+- https://tryplaintools.com/cottage-bakery-kit.html
+- https://tryplaintools.com/home-daycare-kit.html
+- https://tryplaintools.com/lawn-care-kit.html
+- https://tryplaintools.com/str-host-kit.html
+- https://tryplaintools.com/house-cleaning-quote-check.html
+- https://tryplaintools.com/pet-rate-checker.html
+- https://tryplaintools.com/privacy.html
+- https://tryplaintools.com/terms.html
+- https://tryplaintools.com/refund.html
+- https://tryplaintools.com/contact.html
