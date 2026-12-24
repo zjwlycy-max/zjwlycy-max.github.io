@@ -38,24 +38,78 @@
        high = 60*4.667+20 = $300. Range $255-$300. $/sq ft = $0.13.
        roughMinutes = (45+120)*1.6*1.0 = 264 min (entered 240, within 35%: no warning).
 -->
-<style>body{margin:0;background:#FAF7F0;color:#17231C;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px;box-sizing:border-box}.top{background:#143527;color:#fff;padding:14px 0}.top a{color:#fff;text-decoration:none;font-family:Georgia,serif;font-size:1.3rem;font-weight:700}
-h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin:36px 0 12px}h2{font-family:Georgia,serif;margin:34px 0 10px}
-.lede{color:#4C5A50;font-size:1.12rem}.card{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:20px;margin:18px 0}
+<style>body{margin:0;background:#F2F6FA;color:#14243A;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px;box-sizing:border-box}.top{background:#07182B;color:#fff;padding:14px 0}.top a{color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:1.3rem;font-weight:700}
+h1{font-family:system-ui,sans-serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin:36px 0 12px}h2{font-family:system-ui,sans-serif;margin:34px 0 10px}
+.lede{color:#47596B;font-size:1.12rem}.card{background:#fff;border:1px solid #D9E3EC;border-radius:14px;padding:20px;margin:18px 0}
 .example{background:#FFF3B8;border:1px solid #E5D27A;border-radius:10px;padding:14px 18px}
-.buy{display:inline-block;background:#D98A1F;color:#241703;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;min-height:44px;box-sizing:border-box}
-small{color:#4C5A50}a{color:#143527;font-weight:600}
+.buy{display:inline-block;background:#F97316;color:#0A1F33;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;min-height:44px;box-sizing:border-box}
+small{color:#47596B}a{color:#07182B;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
 label{display:block;margin:12px 0 4px;font-weight:600;font-size:.98rem}
-input,select{width:100%;padding:11px;font-size:17px;border:1px solid #C9C0A8;border-radius:8px;box-sizing:border-box;background:#FFFDF4;min-height:44px;color:#17231C}
-.big{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:800;color:#143527;line-height:1.15}
+input,select{width:100%;padding:11px;font-size:17px;border:1px solid #B9CCDD;border-radius:8px;box-sizing:border-box;background:#FFFFFF;min-height:44px;color:#14243A}
+.big{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:800;color:#07182B;line-height:1.15}
 .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.result-grid div{background:#FAF7F0;border:1px solid #E3DCCB;border-radius:12px;padding:14px 16px}
-.result-grid .num{font-size:1.45rem;font-weight:800;color:#143527}
-.warn{color:#9A3B12;font-weight:700}.ok{color:#143527;font-weight:700}
-.soon{border:1px dashed #C9C0A8;background:#FAF7F0}
+.result-grid div{background:#F2F6FA;border:1px solid #D9E3EC;border-radius:12px;padding:14px 16px}
+.result-grid .num{font-size:1.45rem;font-weight:800;color:#07182B}
+.warn{color:#C2410C;font-weight:700}.ok{color:#07182B;font-weight:700}
+.soon{border:1px dashed #B9CCDD;background:#F2F6FA}
 ul{padding-left:22px}li{margin:5px 0}
 @media(max-width:560px){.grid,.result-grid{grid-template-columns:1fr}h1{margin-top:24px}.card{padding:16px}}
+
+/* §9.4 PlainTools design 2026-12-25: deep-navy facade + white cards + bright-orange CTA */
+:root{
+  --navy-950:#07182B; --navy-800:#0E3A5D; --navy-ink:#0A1F33;
+  --orange:#F97316; --orange-text:#C2410C; --orange-soft:#FDEBD9;
+  --paper:#F2F6FA; --card:#FFFFFF; --ink:#14243A; --muted:#47596B;
+  --line:#D9E3EC; --mist:#D6E4F0; --cell:#FFF3B8; --radius:16px;
+  --green:#0E3A5D; --green-dark:#07182B; --amber:#F97316; --amber-soft:#FDEBD9; --yellow:#FFF3B8;
+  --grad-navy:linear-gradient(135deg,#07182B 0%,#0A2A47 55%,#0E3A5D 100%);
+  --glow:radial-gradient(560px 320px at 88% -10%,rgba(249,115,22,.28),transparent 60%);
+  --shadow-card:0 10px 30px rgba(7,24,43,.12);
+  --motion-instant:80ms; --motion-fast:150ms; --motion-base:250ms; --motion-slow:400ms;
+  --ease-out:cubic-bezier(.05,.7,.1,1); --ease-in:cubic-bezier(.3,0,.8,.15);
+  --ease-state:cubic-bezier(.2,0,0,1); --ease-spring:cubic-bezier(.34,1.4,.64,1);
+}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,h3,.brand,.top a{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.topbar,.top,.how,footer{background:var(--glow),var(--grad-navy);color:var(--mist)}
+.topbar nav a,footer a{color:var(--mist)}
+.brand span{color:var(--orange)}
+.hero{background:var(--glow),var(--grad-navy);color:#fff}
+.hero h1{color:#fff}.hero h1 em{color:#fff;box-shadow:inset 0 -0.16em 0 var(--orange)}
+.hero .lede{color:var(--mist)}.hero .eyebrow{color:var(--orange)}
+.hero .trust-row{color:var(--mist);border-top-color:rgba(214,228,240,.35)}
+.hero .trust-row b{color:#fff}
+.hero .btn{background:var(--orange);border-color:var(--orange);color:var(--navy-ink)}
+.hero .btn:hover{background:#EA580C}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-note{background:var(--card);color:var(--ink);box-shadow:var(--shadow-card)}
+.hero-note b{color:var(--orange-text)}
+.catnav{background:rgba(242,246,250,.96)}
+.card,.tier,.trust div,details,.refline,figure .scroll{background:var(--card);box-shadow:var(--shadow-card)}
+.card{border-top:3px solid transparent}.card:hover{border-top-color:var(--orange);box-shadow:0 14px 34px rgba(7,24,43,.16)}
+.card:has(img.proof){border:2px solid var(--navy-800)}
+.card:has(img.proof) .tag{background:var(--navy-800);color:#fff}
+.tag{background:var(--orange-soft);color:var(--orange-text)}
+.buy{background:var(--orange);color:var(--navy-ink);transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.buy:hover{background:#EA580C;color:var(--navy-ink)}
+.buy:active,.btn:active{transform:scale(.97)}
+.btn{transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.badge{background:var(--orange);color:var(--navy-ink)}
+.tier.featured{border:2px solid var(--orange);box-shadow:var(--shadow-card)}
+th{background:var(--navy-800);color:#fff}
+a{color:var(--navy-800)}
+.eyebrow{color:var(--orange-text)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.price{font-variant-numeric:tabular-nums}
+.cell-demo{color:var(--navy-ink)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+img,table{max-width:100%}@media(max-width:480px){table{display:block;overflow-x:auto}}
 </style><script data-goatcounter="https://plaintools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <header class="top"><div class="wrap" style="padding-bottom:0"><a href="index.html">PlainTools</a></div></header>
 <main class="wrap">

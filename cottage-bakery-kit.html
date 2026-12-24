@@ -1,24 +1,78 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Cottage Bakery Price & Order Kit — PlainTools</title>
 <link rel="canonical" href="https://tryplaintools.com/cottage-bakery-kit.html">
-<meta name="description" content="Spreadsheet kit for cottage bakers in three editions from US$8: recipe cost from pack prices, decorating time priced in, suggested price per piece and per dozen, orders and deposits in Complete. Excel and Google Sheets, one-time price."><style>body{margin:0;background:#FAF7F0;color:#17231C;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}.top{background:#143527;color:#fff;padding:14px 0}.top a{color:#fff;text-decoration:none;font-family:Georgia,serif;font-size:1.3rem;font-weight:700}
-h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin:36px 0 12px}h2{font-family:Georgia,serif;margin:34px 0 10px}
-.lede{color:#4C5A50;font-size:1.12rem}.card{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:20px;margin:18px 0}
+<meta name="description" content="Spreadsheet kit for cottage bakers in three editions from US$8: recipe cost from pack prices, decorating time priced in, suggested price per piece and per dozen, orders and deposits in Complete. Excel and Google Sheets, one-time price."><style>body{margin:0;background:#F2F6FA;color:#14243A;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}.top{background:#07182B;color:#fff;padding:14px 0}.top a{color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:1.3rem;font-weight:700}
+h1{font-family:system-ui,sans-serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin:36px 0 12px}h2{font-family:system-ui,sans-serif;margin:34px 0 10px}
+.lede{color:#47596B;font-size:1.12rem}.card{background:#fff;border:1px solid #D9E3EC;border-radius:14px;padding:20px;margin:18px 0}
 .example{background:#FFF3B8;border:1px solid #E5D27A;border-radius:10px;padding:14px 18px}
-.buy{display:inline-block;background:#D98A1F;color:#241703;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;min-height:44px;box-sizing:border-box}
-.price{font-size:1.5rem;font-weight:800}ul,ol{padding-left:22px}li{margin:5px 0}small{color:#4C5A50}
-figure{margin:18px 0}figure .scroll{border:1px solid #E3DCCB;border-radius:12px;background:#fff;padding:10px}
-figure img{display:block;width:100%;height:auto}figcaption{color:#4C5A50;font-size:.92rem;margin-top:8px}
+.buy{display:inline-block;background:#F97316;color:#0A1F33;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;min-height:44px;box-sizing:border-box}
+.price{font-size:1.5rem;font-weight:800}ul,ol{padding-left:22px}li{margin:5px 0}small{color:#47596B}
+figure{margin:18px 0}figure .scroll{border:1px solid #D9E3EC;border-radius:12px;background:#fff;padding:10px}
+figure img{display:block;width:100%;height:auto}figcaption{color:#47596B;font-size:.92rem;margin-top:8px}
 .hero-buy{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:18px 0 8px}
 .hero-buy .price{font-size:1.6rem}
-.trustline{color:#4C5A50;font-size:.98rem;margin:6px 0}
-.email-fallback{color:#4C5A50;font-size:.95rem;margin:4px 0 0}
-a{color:#143527;font-weight:600}
-@media(max-width:760px){h1{margin-top:24px}.lede{margin:10px 0}table,tbody,tr,td{display:block}table{border:0;background:transparent}table tr{background:#fff;border:1px solid #E3DCCB;border-radius:12px;margin:0 0 12px;padding:6px 14px}table tr:first-child{display:none}table td{border:0;border-top:1px solid #EFE9D8;padding:8px 0}table td:first-child{border-top:0;font-weight:800;font-family:Georgia,serif;font-size:1.05rem;padding-top:10px}table td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#143527;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:.98rem}th,td{border:1px solid #E3DCCB;padding:10px 12px;text-align:left;vertical-align:top}th{background:#143527;color:#fff}
-details{background:#fff;border:1px solid #E3DCCB;border-radius:12px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}.tier{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:18px}.tier.featured{border:2px solid #143527;box-shadow:0 4px 18px rgba(20,53,39,.12)}.tier h3{margin:0 0 4px;font-family:Georgia,serif}.tier .for{color:#4C5A50;font-size:.95rem;margin:0 0 10px}.tier .price{font-size:1.7rem}.tier ul{padding-left:18px}.tier .buy{display:block;text-align:center;margin-top:12px}.badge{display:inline-block;background:#143527;color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;margin-bottom:8px}.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.trust div{background:#fff;border:1px solid #E3DCCB;border-radius:12px;padding:14px 16px}.refline{background:#fff;border:1px solid #E3DCCB;border-left:5px solid #143527;border-radius:10px;padding:14px 18px;margin:14px 0}.notfit{background:#F3EFE2;border-radius:12px;padding:14px 18px;margin:14px 0}.tabs details p{margin:6px 0}</style><script data-goatcounter="https://plaintools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+.trustline{color:#47596B;font-size:.98rem;margin:6px 0}
+.email-fallback{color:#47596B;font-size:.95rem;margin:4px 0 0}
+a{color:#07182B;font-weight:600}
+@media(max-width:760px){h1{margin-top:24px}.lede{margin:10px 0}table,tbody,tr,td{display:block}table{border:0;background:transparent}table tr{background:#fff;border:1px solid #D9E3EC;border-radius:12px;margin:0 0 12px;padding:6px 14px}table tr:first-child{display:none}table td{border:0;border-top:1px solid #E6EEF5;padding:8px 0}table td:first-child{border-top:0;font-weight:800;font-family:system-ui,sans-serif;font-size:1.05rem;padding-top:10px}table td[data-label]::before{content:attr(data-label);display:block;font-weight:700;color:#07182B;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.98rem}th,td{border:1px solid #D9E3EC;padding:10px 12px;text-align:left;vertical-align:top}th{background:#07182B;color:#fff}
+details{background:#fff;border:1px solid #D9E3EC;border-radius:12px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}.tier{background:#fff;border:1px solid #D9E3EC;border-radius:14px;padding:18px}.tier.featured{border:2px solid #07182B;box-shadow:0 4px 18px rgba(7,24,43,.12)}.tier h3{margin:0 0 4px;font-family:system-ui,sans-serif}.tier .for{color:#47596B;font-size:.95rem;margin:0 0 10px}.tier .price{font-size:1.7rem}.tier ul{padding-left:18px}.tier .buy{display:block;text-align:center;margin-top:12px}.badge{display:inline-block;background:#07182B;color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.04em;padding:3px 10px;border-radius:999px;margin-bottom:8px}.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.trust div{background:#fff;border:1px solid #D9E3EC;border-radius:12px;padding:14px 16px}.refline{background:#fff;border:1px solid #D9E3EC;border-left:5px solid #07182B;border-radius:10px;padding:14px 18px;margin:14px 0}.notfit{background:#D6E4F0;border-radius:12px;padding:14px 18px;margin:14px 0}.tabs details p{margin:6px 0}
+/* §9.4 PlainTools design 2026-12-25: deep-navy facade + white cards + bright-orange CTA */
+:root{
+  --navy-950:#07182B; --navy-800:#0E3A5D; --navy-ink:#0A1F33;
+  --orange:#F97316; --orange-text:#C2410C; --orange-soft:#FDEBD9;
+  --paper:#F2F6FA; --card:#FFFFFF; --ink:#14243A; --muted:#47596B;
+  --line:#D9E3EC; --mist:#D6E4F0; --cell:#FFF3B8; --radius:16px;
+  --green:#0E3A5D; --green-dark:#07182B; --amber:#F97316; --amber-soft:#FDEBD9; --yellow:#FFF3B8;
+  --grad-navy:linear-gradient(135deg,#07182B 0%,#0A2A47 55%,#0E3A5D 100%);
+  --glow:radial-gradient(560px 320px at 88% -10%,rgba(249,115,22,.28),transparent 60%);
+  --shadow-card:0 10px 30px rgba(7,24,43,.12);
+  --motion-instant:80ms; --motion-fast:150ms; --motion-base:250ms; --motion-slow:400ms;
+  --ease-out:cubic-bezier(.05,.7,.1,1); --ease-in:cubic-bezier(.3,0,.8,.15);
+  --ease-state:cubic-bezier(.2,0,0,1); --ease-spring:cubic-bezier(.34,1.4,.64,1);
+}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,h3,.brand,.top a{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.topbar,.top,.how,footer{background:var(--glow),var(--grad-navy);color:var(--mist)}
+.topbar nav a,footer a{color:var(--mist)}
+.brand span{color:var(--orange)}
+.hero{background:var(--glow),var(--grad-navy);color:#fff}
+.hero h1{color:#fff}.hero h1 em{color:#fff;box-shadow:inset 0 -0.16em 0 var(--orange)}
+.hero .lede{color:var(--mist)}.hero .eyebrow{color:var(--orange)}
+.hero .trust-row{color:var(--mist);border-top-color:rgba(214,228,240,.35)}
+.hero .trust-row b{color:#fff}
+.hero .btn{background:var(--orange);border-color:var(--orange);color:var(--navy-ink)}
+.hero .btn:hover{background:#EA580C}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-note{background:var(--card);color:var(--ink);box-shadow:var(--shadow-card)}
+.hero-note b{color:var(--orange-text)}
+.catnav{background:rgba(242,246,250,.96)}
+.card,.tier,.trust div,details,.refline,figure .scroll{background:var(--card);box-shadow:var(--shadow-card)}
+.card{border-top:3px solid transparent}.card:hover{border-top-color:var(--orange);box-shadow:0 14px 34px rgba(7,24,43,.16)}
+.card:has(img.proof){border:2px solid var(--navy-800)}
+.card:has(img.proof) .tag{background:var(--navy-800);color:#fff}
+.tag{background:var(--orange-soft);color:var(--orange-text)}
+.buy{background:var(--orange);color:var(--navy-ink);transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.buy:hover{background:#EA580C;color:var(--navy-ink)}
+.buy:active,.btn:active{transform:scale(.97)}
+.btn{transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.badge{background:var(--orange);color:var(--navy-ink)}
+.tier.featured{border:2px solid var(--orange);box-shadow:var(--shadow-card)}
+th{background:var(--navy-800);color:#fff}
+a{color:var(--navy-800)}
+.eyebrow{color:var(--orange-text)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.price{font-variant-numeric:tabular-nums}
+.cell-demo{color:var(--navy-ink)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+img,table{max-width:100%}@media(max-width:480px){table{display:block;overflow-x:auto}}
+</style><script data-goatcounter="https://plaintools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <header class="top"><div class="wrap" style="padding-bottom:0"><a href="index.html">PlainTools</a></div></header>
 <main class="wrap"><h1>Your decorating hours are the expensive ingredient.</h1><p class="lede">For home and cottage bakers selling cookies, cupcakes and custom cakes by order — who price from ingredient cost and quietly give the decorating time away.</p>
 <div class="hero-buy"><span class="price">From US$8 <small>one-time · three editions</small></span><a class="buy" href="#editions">See the three editions</a></div>
