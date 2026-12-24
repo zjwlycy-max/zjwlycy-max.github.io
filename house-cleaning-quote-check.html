@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>House Cleaning Quote Check — what does your price really pay per hour? (Free) — PlainTools</title>
+<link rel="canonical" href="https://tryplaintools.com/house-cleaning-quote-check.html">
+<meta name="description" content="Free quote check for solo house cleaners: enter home size, clean type, frequency, minutes, drive time and supplies to see a suggested quote range and the real hourly pay behind a flat rate. No sign-up; calculates on this page.">
+<!--
+  PlainTools free tool — DRAFT, not yet linked or announced. Do not claim it is live until synced.
+  Same occupation / same struggle moment as house-cleaning-kit.html (Starter US$10 / Complete US$17 / Plus US$24):
+  quoting a flat rate before drive time and supplies eat the hourly pay.
+
+  FORMULAS (all assumptions also stated on the page):
+    totalMinutes   = cleaningMinutes + driveMinutes
+    impliedHourly  = (priceConsidered - supplies) / (totalMinutes / 60)
+    targetFloor    = targetHourly * (totalMinutes / 60) + supplies        (price that exactly hits your target)
+    rangeLow       = targetFloor rounded UP to the nearest $5
+    rangeHigh      = (targetHourly + 10) * (totalMinutes / 60) + supplies, rounded UP to the nearest $5
+                     (i.e. your target rate up to $10/hr above it — a quoting range, NOT a market-rate claim)
+    pricePerSqFt   = priceConsidered / sqFt
+    roughMinutes   = (45 + sqFt/1000*60) * typeFactor * frequencyFactor   (sanity check only, never overrides entered minutes)
+                     typeFactor: standard 1.0, deep 1.6, move-in/out 1.8
+                     frequencyFactor: weekly 0.85, every 2 weeks 1.0, monthly 1.15, one-off 1.0
+    Not included unless the user folds them into targetHourly/supplies: taxes, insurance, card/platform fees,
+    helper pay, laundry, equipment wear, no-show buffer.
+
+  HAND-CHECKED EXAMPLES (computed by hand, then verified against the page script):
+    1) Default = kit page sample. 1500 sq ft, standard, every 2 weeks, clean 150 + drive 30 = 180 min = 3.00 h,
+       supplies $10, price $180, target $45/hr.
+       implied = (180-10)/3 = $56.67/hr. floor = 45*3+10 = $145 -> rangeLow $145.
+       high = 55*3+10 = $175 -> range $145-$175. $/sq ft = 180/1500 = $0.12.
+       roughMinutes = (45+90)*1.0*1.0 = 135 min (entered 150, within 35%: no warning).
+    2) 1000 sq ft, standard, weekly, clean 120 + drive 20 = 140 min = 2.333 h,
+       supplies $8, price $120, target $40/hr.
+       implied = (120-8)/2.333 = $48.00/hr. floor = 40*2.333+8 = $101.33 -> rangeLow $105 (ceil to $5).
+       high = 50*2.333+8 = $124.67 -> $125. Range $105-$125. $/sq ft = $0.12.
+       roughMinutes = (45+60)*1.0*0.85 = 89.25 -> shown 89 min (entered 120 is >35% above: warning shows).
+    3) 2000 sq ft, deep clean, one-off, clean 240 + drive 40 = 280 min = 4.667 h,
+       supplies $20, price $260, target $50/hr.
+       implied = (260-20)/4.667 = $51.43/hr. floor = 50*4.667+20 = $253.33 -> rangeLow $255.
+       high = 60*4.667+20 = $300. Range $255-$300. $/sq ft = $0.13.
+       roughMinutes = (45+120)*1.6*1.0 = 264 min (entered 240, within 35%: no warning).
+-->
+<style>body{margin:0;background:#FAF7F0;color:#17231C;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px;box-sizing:border-box}.top{background:#143527;color:#fff;padding:14px 0}.top a{color:#fff;text-decoration:none;font-family:Georgia,serif;font-size:1.3rem;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.15;margin:36px 0 12px}h2{font-family:Georgia,serif;margin:34px 0 10px}
+.lede{color:#4C5A50;font-size:1.12rem}.card{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:20px;margin:18px 0}
+.example{background:#FFF3B8;border:1px solid #E5D27A;border-radius:10px;padding:14px 18px}
+.buy{display:inline-block;background:#D98A1F;color:#241703;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;min-height:44px;box-sizing:border-box}
+small{color:#4C5A50}a{color:#143527;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:.98rem}
+input,select{width:100%;padding:11px;font-size:17px;border:1px solid #C9C0A8;border-radius:8px;box-sizing:border-box;background:#FFFDF4;min-height:44px;color:#17231C}
+.big{font-size:clamp(1.8rem,6vw,2.4rem);font-weight:800;color:#143527;line-height:1.15}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.result-grid div{background:#FAF7F0;border:1px solid #E3DCCB;border-radius:12px;padding:14px 16px}
+.result-grid .num{font-size:1.45rem;font-weight:800;color:#143527}
+.warn{color:#9A3B12;font-weight:700}.ok{color:#143527;font-weight:700}
+.soon{border:1px dashed #C9C0A8;background:#FAF7F0}
+ul{padding-left:22px}li{margin:5px 0}
+@media(max-width:560px){.grid,.result-grid{grid-template-columns:1fr}h1{margin-top:24px}.card{padding:16px}}
+</style><script data-goatcounter="https://plaintools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+<header class="top"><div class="wrap" style="padding-bottom:0"><a href="index.html">PlainTools</a></div></header>
+<main class="wrap">
+<h1>House cleaning quote check: what does that flat rate really pay?</h1>
+<p class="lede">For solo house cleaners about to quote a flat rate. Put in the home, the clean and your real minutes — drive time and supplies included — and see a suggested quote range and the hourly pay hiding behind your price. Free, no sign-up; your numbers never leave this page.</p>
+
+<div class="card">
+<h2 style="margin-top:0">Your job</h2>
+<div class="grid">
+<div><label for="sqft">Home size (sq ft)</label><input id="sqft" type="number" value="1500" min="0" step="50" inputmode="numeric"></div>
+<div><label for="rooms">Bedrooms / bathrooms</label><select id="rooms"><option>1 bed / 1 bath</option><option>2 bed / 1 bath</option><option selected>3 bed / 2 bath</option><option>4 bed / 2 bath</option><option>4+ bed / 3+ bath</option></select></div>
+<div><label for="type">Clean type</label><select id="type"><option value="standard" selected>Standard clean</option><option value="deep">Deep clean</option><option value="move">Move-in / move-out</option></select></div>
+<div><label for="freq">Frequency</label><select id="freq"><option value="weekly">Weekly</option><option value="biweekly" selected>Every 2 weeks</option><option value="monthly">Monthly</option><option value="oneoff">One-off</option></select></div>
+<div><label for="clean">Cleaning minutes (your estimate)</label><input id="clean" type="number" value="150" min="0" step="5" inputmode="numeric"></div>
+<div><label for="drive">Drive minutes (round trip)</label><input id="drive" type="number" value="30" min="0" step="5" inputmode="numeric"></div>
+<div><label for="supplies">Supplies &amp; costs per visit ($)</label><input id="supplies" type="number" value="10" min="0" step="1" inputmode="decimal"></div>
+<div><label for="target">Pay you want per hour ($)</label><input id="target" type="number" value="45" min="0" step="1" inputmode="decimal"></div>
+<div><label for="price">Flat price you are considering ($)</label><input id="price" type="number" value="180" min="0" step="5" inputmode="decimal"></div>
+</div>
+<p><small>Pre-filled with a sample clean so you can see it work — replace every number with your own. Bedrooms/bathrooms are context for your estimate; the maths runs on minutes, drive, supplies and your target rate.</small></p>
+</div>
+
+<div class="card" aria-live="polite">
+<h2 style="margin-top:0">Your check</h2>
+<p style="margin:0">Suggested quote range for this visit</p>
+<div class="big" id="range">$145 – $175</div>
+<p id="verdict" style="margin:8px 0 0"></p>
+<div class="result-grid">
+<div>Your price really pays<div class="num" id="implied">$56.67 / hour</div><small>after supplies, counting drive time</small></div>
+<div>Price that just hits your target<div class="num" id="floor">$145</div><small id="floorNote">at $45/hour over 180 total minutes</small></div>
+<div>Your price per sq ft<div class="num" id="persqft">$0.12</div><small>for comparing homes of different sizes</small></div>
+<div>Rough time check<div class="num" id="rough">135 min</div><small id="roughNote">typical estimate for this size &amp; type</small></div>
+</div>
+<p id="timeWarn"></p>
+<p class="example" id="exampleLine"></p>
+<p><small>How this is worked out: total minutes = cleaning + drive. Real hourly pay = (price − supplies) ÷ total hours. The range runs from the price that pays exactly your target rate up to the price that pays $10/hour above it, each rounded up to the nearest $5. It is built from <b>your</b> target rate — it is not a market-rate survey, and it does not include taxes, insurance, card or platform fees, helper pay or a no-show buffer unless you fold those into your target rate or supplies. The rough time check (45 min + 60 min per 1,000 sq ft, ×1.6 for deep cleans, ×1.8 for move-in/out, adjusted for frequency) is only a sanity check — your entered minutes always drive the quote.</small></p>
+</div>
+
+<div class="card soon">
+<h2 style="margin-top:0">Detailed breakdown — coming soon</h2>
+<p>A fuller breakdown is planned: per-visit vs monthly totals by frequency, how much of your price drive time and supplies take, a price ladder for weekly / every-2-weeks / monthly versions of the same home, and a no-show buffer. It would be sent by email.</p>
+<p><b>Email signup is not open yet</b>, so there is nothing to join on this page today and we are not collecting email addresses here. The check above is complete and free as it stands.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Quote every job this way, without redoing the maths</h2>
+<p>This free check covers one quote. The House Cleaning Solo Operator Kit keeps the same pricing check for every client, with your client list, job log and balances still owed — three editions, US$10 / US$17 / US$24 one-time, Excel &amp; Google Sheets, no subscription. Covered by our 30-day money-back guarantee — full refund, no questions asked (see the <a href="refund.html">refund policy</a>).</p>
+<p><a class="buy" href="house-cleaning-kit.html?utm_source=plaintools&amp;utm_medium=free_tool&amp;utm_campaign=house_cleaning_quote_check&amp;utm_content=footer_cta#editions">See the three editions — from US$10</a></p>
+<p><small>Ordering is by email for now: we reply with a secure payment link and send the file digitally once payment is confirmed. Nothing is shipped. Templates are organisation helpers, not tax, accounting or legal advice. AI-assisted content, formulas checked before listing.</small></p>
+</div>
+<p><small>PlainTools · Free tool, no sign-up · Your numbers never leave your browser. · <a href="index.html">← All PlainTools kits</a></small></p>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function ceil5(x){return Math.ceil(x/5)*5}
+function money(x){return '$'+x.toFixed(2)}
+function calc(){
+  var sqft=parseFloat($('sqft').value)||0, clean=parseFloat($('clean').value)||0,
+      drive=parseFloat($('drive').value)||0, supplies=parseFloat($('supplies').value)||0,
+      target=parseFloat($('target').value)||0, price=parseFloat($('price').value)||0,
+      type=$('type').value, freq=$('freq').value;
+  var total=clean+drive;
+  if(total<=0||target<=0){$('verdict').textContent='Enter your cleaning minutes and the hourly pay you want, and the check will run.';return;}
+  var hours=total/60;
+  var implied=(price-supplies)/hours;
+  var floor=target*hours+supplies;
+  var low=ceil5(floor), high=ceil5((target+10)*hours+supplies);
+  $('range').textContent='$'+low+' – $'+high;
+  $('implied').textContent=money(implied)+' / hour';
+  $('floor').textContent='$'+low;
+  $('floorNote').textContent='at '+money(target)+'/hour over '+total+' total minutes ('+clean+' cleaning + '+drive+' drive)';
+  $('persqft').textContent=sqft>0?money(price/sqft):'—';
+  var typeF={standard:1,deep:1.6,move:1.8}[type];
+  var freqF={weekly:0.85,biweekly:1,monthly:1.15,oneoff:1}[freq];
+  var rough=sqft>0?Math.round((45+sqft/1000*60)*typeF*freqF):0;
+  $('rough').textContent=rough>0?rough+' min':'—';
+  if(rough>0&&clean>0&&Math.abs(clean-rough)/rough>0.35){
+    $('timeWarn').innerHTML='<span class="warn">Time check:</span> you entered '+clean+' cleaning minutes; a rough estimate for this size and clean type is about '+rough+' minutes. If your number is from experience, keep it — if it is a guess, quote from the longer time.';
+  }else if(rough>0){
+    $('timeWarn').innerHTML='<span class="ok">Time check:</span> your '+clean+' cleaning minutes sit close to the rough estimate ('+rough+' min) for this size and clean type.';
+  }else{$('timeWarn').textContent='';}
+  var v;
+  if(price<=0){v='Enter the flat price you are considering to see what it really pays per hour.';}
+  else if(implied<target){v='<span class="warn">Below your target.</span> At '+money(price)+' this visit pays '+money(implied)+'/hour once drive time and supplies count — quoting at least $'+low+' gets you to '+money(target)+'/hour.';}
+  else if(price>high){v='<span class="ok">Above your range.</span> At '+money(price)+' this visit pays '+money(implied)+'/hour, above your '+money(target)+'/hour target. If the client accepts it, the maths is on your side.';}
+  else{v='<span class="ok">Inside your range.</span> At '+money(price)+' this visit pays '+money(implied)+'/hour, at or above your '+money(target)+'/hour target with drive time and supplies counted.';}
+  $('verdict').innerHTML=v;
+  $('exampleLine').textContent='In plain terms: '+money(price)+' looks like '+money(price/(clean/60||1))+'/hour for the cleaning alone. Counting '+drive+' minutes of driving and '+money(supplies)+' of supplies, it really pays '+money(implied)+'/hour.';
+}
+document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+calc();
+</script></body></html>
