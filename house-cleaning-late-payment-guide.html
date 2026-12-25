@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>House Cleaning Late Payment — What Slow Payers Cost (Free Check)</title><meta name="description" content="Work out what slow-paying house cleaning clients cost in chasing time and tied-up cash, plus a three-step reminder sequence. Free in-browser check."><link rel="canonical" href="https://tryplaintools.com/house-cleaning-late-payment-guide.html">
+<meta property="og:type" content="article"><meta property="og:title" content="House Cleaning Late Payment — What Slow Payers Cost (Free Check)"><meta property="og:description" content="Work out what slow-paying house cleaning clients cost in chasing time and tied-up cash, plus a three-step reminder sequence. Free in-browser check."><meta property="og:url" content="https://tryplaintools.com/house-cleaning-late-payment-guide.html"><meta property="og:image" content="https://tryplaintools.com/assets/inside-house-cleaning.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The clean is done. The invoice is aging. That gap has a price.", "author": {"@type": "Organization", "name": "PlainTools"}, "mainEntityOfPage": "https://tryplaintools.com/house-cleaning-late-payment-guide.html"}</script><style>body{margin:0;background:#F2F6FA;color:#14243A;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.6}.wrap{max-width:860px;margin:0 auto;padding:0 20px 56px}header{background:#07182B;color:#D6E4F0;padding:14px 0;margin-bottom:36px}header .wrap{padding-bottom:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.brand{font-family:system-ui,sans-serif;font-size:1.4rem;font-weight:700;color:#fff;text-decoration:none}.brand span{color:#F97316}nav a{color:#D6E4F0;margin-left:16px;font-size:.95rem}h1,h2{font-family:system-ui,sans-serif;line-height:1.15}h1{font-size:clamp(2rem,5vw,2.9rem)}h2{margin-top:36px}.lede{color:#47596B;font-size:1.12rem}.card{background:#fff;border:1px solid #D9E3EC;border-radius:14px;padding:20px;margin:18px 0}.calc label{display:block;margin:12px 0 4px;font-weight:600}.calc input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #B9CCDD;border-radius:8px;font-size:1rem;background:#FFFFFF}.out{font-size:1.25rem;font-weight:800;color:#07182B}.buy{display:inline-block;background:#0E3A5D;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #D9E3EC;padding:10px;text-align:left}small{color:#47596B}a{color:#0E3A5D}footer{color:#47596B;font-size:.92rem;margin-top:44px}
+/* §9.4 PlainTools design 2026-12-25: deep-navy facade + white cards + bright-orange CTA */
+:root{
+  --navy-950:#07182B; --navy-800:#0E3A5D; --navy-ink:#0A1F33;
+  --orange:#F97316; --orange-text:#C2410C; --orange-soft:#FDEBD9;
+  --paper:#F2F6FA; --card:#FFFFFF; --ink:#14243A; --muted:#47596B;
+  --line:#D9E3EC; --mist:#D6E4F0; --cell:#FFF3B8; --radius:16px;
+  --green:#0E3A5D; --green-dark:#07182B; --amber:#F97316; --amber-soft:#FDEBD9; --yellow:#FFF3B8;
+  --grad-navy:linear-gradient(135deg,#07182B 0%,#0A2A47 55%,#0E3A5D 100%);
+  --glow:radial-gradient(560px 320px at 88% -10%,rgba(249,115,22,.28),transparent 60%);
+  --shadow-card:0 10px 30px rgba(7,24,43,.12);
+  --motion-instant:80ms; --motion-fast:150ms; --motion-base:250ms; --motion-slow:400ms;
+  --ease-out:cubic-bezier(.05,.7,.1,1); --ease-in:cubic-bezier(.3,0,.8,.15);
+  --ease-state:cubic-bezier(.2,0,0,1); --ease-spring:cubic-bezier(.34,1.4,.64,1);
+}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,h3,.brand,.top a{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.topbar,.top,.how,footer{background:var(--glow),var(--grad-navy);color:var(--mist)}
+.topbar nav a,footer a{color:var(--mist)}footer{padding:20px 24px;border-radius:14px}
+.brand span{color:var(--orange)}
+.hero{background:var(--glow),var(--grad-navy);color:#fff}
+.hero h1{color:#fff}.hero h1 em{color:#fff;box-shadow:inset 0 -0.16em 0 var(--orange)}
+.hero .lede{color:var(--mist)}.hero .eyebrow{color:var(--orange)}
+.hero .trust-row{color:var(--mist);border-top-color:rgba(214,228,240,.35)}
+.hero .trust-row b{color:#fff}
+.hero .btn{background:var(--orange);border-color:var(--orange);color:var(--navy-ink)}
+.hero .btn:hover{background:#EA580C}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-note{background:var(--card);color:var(--ink);box-shadow:var(--shadow-card)}
+.hero-note b{color:var(--orange-text)}
+.catnav{background:rgba(242,246,250,.96)}
+.card,.tier,.trust div,details,.refline,figure .scroll{background:var(--card);box-shadow:var(--shadow-card)}
+.card{border-top:3px solid transparent}.card:hover{border-top-color:var(--orange);box-shadow:0 14px 34px rgba(7,24,43,.16)}
+.card:has(img.proof){border:2px solid var(--navy-800)}
+.card:has(img.proof) .tag{background:var(--navy-800);color:#fff}
+.tag{background:var(--orange-soft);color:var(--orange-text)}
+.buy{background:var(--orange);color:var(--navy-ink);transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.buy:hover{background:#EA580C;color:var(--navy-ink)}
+.buy:active,.btn:active{transform:scale(.97)}
+.btn{transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.badge{background:var(--orange);color:var(--navy-ink)}
+.tier.featured{border:2px solid var(--orange);box-shadow:var(--shadow-card)}
+th{background:var(--navy-800);color:#fff}
+a{color:var(--navy-800)}
+.eyebrow{color:var(--orange-text)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.price{font-variant-numeric:tabular-nums}
+.cell-demo{color:var(--navy-ink)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+img,table{max-width:100%}@media(max-width:480px){table{display:block;overflow-x:auto}}
+</style>
+<script data-goatcounter="https://plaintools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should house cleaners charge a late payment fee?", "acceptedAnswer": {"@type": "Answer", "text": "A stated late fee mainly works as a deadline with teeth: clients pay before it triggers. Keep it modest, agreed in writing at booking, and applied consistently. Check local consumer rules first \u2014 some places cap late fees or require specific notice."}}, {"@type": "Question", "name": "Is it rude to pause cleaning until a client pays?", "acceptedAnswer": {"@type": "Answer", "text": "No, if the rule was stated up front and you apply it evenly. Pausing protects you from stacking a second unpaid clean on the first, and it gives the client a clear, non-personal path back: clear the balance, keep the slot."}}, {"@type": "Question", "name": "Card on file or pay on the day \u2014 which works better?", "acceptedAnswer": {"@type": "Answer", "text": "Card on file removes the chasing almost entirely, which is why subscription cleaning software sells it as the headline feature. If you do not want card processing, payment on the day plus a payment link in the same-day reminder gets most of the benefit without the monthly fee."}}]}</script></head><body>
+<header><div class="wrap"><a class="brand" href="index.html">Plain<span>Tools</span></a><nav><a href="index.html">All kits</a><a href="house-cleaning-kit.html">House Cleaning Kit</a> · <a href="house-cleaning-pricing-guide.html">Pricing house cleaning</a> · <a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap"><h1>The clean is done. The invoice is aging. That gap has a price.</h1><p class="lede">For solo house cleaners who finish the work on time and then spend evenings chasing payment. One free check, the formula, and a reminder sequence that stays polite and firm.</p>
+<div class="card calc"><h2 style="margin-top:0">Free check: what do slow payers cost you?</h2><p>Count only clients who pay late, not your whole round. Chasing time is unpaid admin at your own hourly rate.</p>
+<label>Average invoice ($) <input id="inv" type="number" value="180" min="0" step="1"></label>
+<label>Late invoices per month <input id="n" type="number" value="6" min="0" step="1"></label>
+<label>Average days late <input id="days" type="number" value="14" min="0" step="1"></label>
+<label>Minutes you spend chasing each one <input id="mins" type="number" value="20" min="0" step="1"></label>
+<label>Your target hourly rate ($) <input id="rate" type="number" value="45" min="0" step="1"></label>
+<p class="out" id="out" aria-live="polite"></p><p><small>Runs in your browser. Nothing is sent or stored. Sample numbers pre-filled — replace them with your own.</small></p></div>
+<h2>The formula</h2><p><b>Cash tied up = invoice × late invoices</b> (money earned but not in your account)</p><p><b>Chasing cost = minutes ÷ 60 × your hourly rate × late invoices</b></p><p>Worked example (sample): six $180 invoices paid 14 days late means <b>$1,080</b> of earned money is always sitting in clients' accounts instead of yours. Twenty minutes of chasing each, at a $45 target rate, costs 6 × 20/60 × $45 = <b>$90 a month</b> — a full clean's profit, spent on reminders. That is why payment terms belong in the quote, not in an awkward message three weeks later.</p>
+<h2>Three reminders, then a boundary</h2><table><tr><th>When</th><th>Message shape</th></tr>
+<tr><td>Day due</td><td>Friendly and specific: amount, date of clean, how to pay. Most late payment is forgetfulness, and a same-day nudge fixes it without friction.</td></tr>
+<tr><td>7 days late</td><td>Shorter, with the late fee if your terms include one: “Just flagging invoice for [date], $180, now a week overdue. Payment link here — thank you.”</td></tr>
+<tr><td>14 days late</td><td>Name the consequence you will actually follow: “I pause recurring slots while a balance is over two weeks overdue, so let's clear this one to keep your [day] slot.”</td></tr>
+<tr><td>Still unpaid</td><td>Pause the slot, in writing, and offer restart on payment. Cleaning again on top of an unpaid balance doubles the amount you are chasing.</td></tr></table>
+<h2>Terms that prevent most of it</h2><p>Payment on the day of the clean, card on file or payment link in the reminder, and a stated late fee (flat or percentage — check local rules) agreed at booking. Clients who chose you for reliability usually respect the same from themselves; the ones who argue with clear terms at booking are telling you how they will pay later.</p>
+<p><small>General information only, not legal or accounting advice. Late-fee and debt-collection rules vary by state and country.</small></p><h2>Keep the policy with the money</h2><p>This page checks one situation. The <a href="house-cleaning-kit.html">House Cleaning Kit</a> (from US$10 one-time — Starter US$10, Complete US$17, Complete Plus US$24; Excel &amp; Google Sheets) tracks price, paid and balance per client in every edition; Complete and Complete Plus add copy-paste client messages for late cancels, no access, overdue balances and price increases. Order by email from the kit page; every edition carries a 30-day unconditional refund.</p><p><a class="buy" href="house-cleaning-kit.html">See the House Cleaning Kit — from US$10</a></p>
+<h2>Questions</h2><details><summary>Should house cleaners charge a late payment fee?</summary><p>A stated late fee mainly works as a deadline with teeth: clients pay before it triggers. Keep it modest, agreed in writing at booking, and applied consistently. Check local consumer rules first — some places cap late fees or require specific notice.</p></details><details><summary>Is it rude to pause cleaning until a client pays?</summary><p>No, if the rule was stated up front and you apply it evenly. Pausing protects you from stacking a second unpaid clean on the first, and it gives the client a clear, non-personal path back: clear the balance, keep the slot.</p></details><details><summary>Card on file or pay on the day — which works better?</summary><p>Card on file removes the chasing almost entirely, which is why subscription cleaning software sells it as the headline feature. If you do not want card processing, payment on the day plus a payment link in the same-day reminder gets most of the benefit without the monthly fee.</p></details>
+<footer><p>PlainTools — one-time Excel &amp; Google Sheets kits, no subscription. Questions: <a href="mailto:zjwlycy@gmail.com">zjwlycy@gmail.com</a>. See <a href="refund.html">refund policy</a> (30-day unconditional refund, no questions asked).</p></footer></main>
+<script>function calc(){var inv=+invEl.value||0,n=+nEl.value||0,d=+daysEl.value||0,m=+minsEl.value||0,r=+rateEl.value||0;var o=document.getElementById('out');if(inv<=0||n<=0){o.textContent='Enter an invoice amount and late invoices per month to see the cost.';return}var tied=inv*n,chase=m/60*r*n;o.textContent='Cash tied up: $'+tied.toFixed(2)+' (paid on average '+d+' days late). Chasing cost: $'+chase.toFixed(2)+'/month, $'+(chase*12).toFixed(2)+'/year of unpaid admin.'}var invEl=document.getElementById('inv'),nEl=document.getElementById('n'),daysEl=document.getElementById('days'),minsEl=document.getElementById('mins'),rateEl=document.getElementById('rate');document.querySelectorAll('.calc input').forEach(function(i){i.addEventListener('input',calc)});calc();</script></body></html>
