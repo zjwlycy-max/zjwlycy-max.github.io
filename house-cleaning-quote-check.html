@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>House Cleaning Quote Check — what does your price really pay per hour? (Free) — PlainTools</title>
 <link rel="canonical" href="https://tryplaintools.com/house-cleaning-quote-check.html">
+<meta property="og:type" content="website"><meta property="og:title" content="House Cleaning Quote Check — what does your price really pay per hour? (Free) — PlainTools"><meta property="og:description" content="Free quote check for solo house cleaners: enter home size, clean type, frequency, minutes, drive time and supplies to see a suggested quote range and the real hourly pay behind a flat rate. No sign-up; calculates on this page."><meta property="og:url" content="https://tryplaintools.com/house-cleaning-quote-check.html"><meta property="og:image" content="https://tryplaintools.com/assets/inside-house-cleaning.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Free quote check for solo house cleaners: enter home size, clean type, frequency, minutes, drive time and supplies to see a suggested quote range and the real hourly pay behind a flat rate. No sign-up; calculates on this page.">
 <!--
   PlainTools free tool — DRAFT, not yet linked or announced. Do not claim it is live until synced.
@@ -148,10 +149,10 @@ img,table{max-width:100%}@media(max-width:480px){table{display:block;overflow-x:
 <p><small>How this is worked out: total minutes = cleaning + drive. Real hourly pay = (price − supplies) ÷ total hours. The range runs from the price that pays exactly your target rate up to the price that pays $10/hour above it, each rounded up to the nearest $5. It is built from <b>your</b> target rate — it is not a market-rate survey, and it does not include taxes, insurance, card or platform fees, helper pay or a no-show buffer unless you fold those into your target rate or supplies. The rough time check (45 min + 60 min per 1,000 sq ft, ×1.6 for deep cleans, ×1.8 for move-in/out, adjusted for frequency) is only a sanity check — your entered minutes always drive the quote.</small></p>
 </div>
 
-<div class="card soon">
-<h2 style="margin-top:0">Detailed breakdown — coming soon</h2>
-<p>A fuller breakdown is planned: per-visit vs monthly totals by frequency, how much of your price drive time and supplies take, a price ladder for weekly / every-2-weeks / monthly versions of the same home, and a no-show buffer. It would be sent by email.</p>
-<p><b>Email signup is not open yet</b>, so there is nothing to join on this page today and we are not collecting email addresses here. The check above is complete and free as it stands.</p>
+<div class="card">
+<h2 style="margin-top:0">Keep this quote</h2>
+<p>Send yourself the numbers above, or turn them into a client-ready quote with the kit below. The email opens in your own mail app — nothing is collected on this page.</p>
+<p><a class="buy" id="emailQuote" href="mailto:?subject=My%20house-cleaning%20quote%20check">Email myself this quote</a></p>
 </div>
 
 <div class="card">
@@ -197,8 +198,12 @@ function calc(){
   else if(price>high){v='<span class="ok">Above your range.</span> At '+money(price)+' this visit pays '+money(implied)+'/hour, above your '+money(target)+'/hour target. If the client accepts it, the maths is on your side.';}
   else{v='<span class="ok">Inside your range.</span> At '+money(price)+' this visit pays '+money(implied)+'/hour, at or above your '+money(target)+'/hour target with drive time and supplies counted.';}
   $('verdict').innerHTML=v;
+  var eq=$('emailQuote'); if(eq){eq.href='mailto:?subject='+encodeURIComponent('My house-cleaning quote check')+'&body='+encodeURIComponent('Quote range: $'+low+' - $'+high+'\nMy price '+money(price)+' really pays '+money(implied)+'/hour counting '+drive+' min drive and '+money(supplies)+' supplies.\nChecked free at https://tryplaintools.com/house-cleaning-quote-check.html');}
   $('exampleLine').textContent='In plain terms: '+money(price)+' looks like '+money(price/(clean/60||1))+'/hour for the cleaning alone. Counting '+drive+' minutes of driving and '+money(supplies)+' of supplies, it really pays '+money(implied)+'/hour.';
 }
 document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
 calc();
+var _done=false;function _ev(p){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,event:true});}
+document.querySelectorAll('input,select').forEach(function(el){el.addEventListener('change',function(){if(!_done){_done=true;_ev('tool-complete-house-cleaning-quote');}});});
+var _eq=document.getElementById('emailQuote');if(_eq)_eq.addEventListener('click',function(){_ev('tool-email-quote');});
 </script></body></html>
