@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airbnb Profit vs Payout — Net Profit Check for Hosts (Free)</title><meta name="description" content="Work out what a short-term rental listing really keeps: room revenue plus cleaning fees minus expenses, with occupancy and RevPAR. Free in-browser check and the formula."><link rel="canonical" href="https://tryplaintools.com/str-host-profit-guide.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Airbnb Profit vs Payout — Net Profit Check for Hosts (Free)"><meta property="og:description" content="Work out what a short-term rental listing really keeps: room revenue plus cleaning fees minus expenses, with occupancy and RevPAR. Free in-browser check and the formula."><meta property="og:url" content="https://tryplaintools.com/str-host-profit-guide.html"><meta property="og:image" content="https://tryplaintools.com/assets/inside-str-host.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Airbnb Profit vs Payout", "author": {"@type": "Organization", "name": "PlainTools"}, "mainEntityOfPage": "https://tryplaintools.com/str-host-profit-guide.html"}</script><style>body{margin:0;background:#F2F6FA;color:#14243A;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.6}.wrap{max-width:860px;margin:0 auto;padding:0 20px 56px}header{background:#07182B;color:#D6E4F0;padding:14px 0;margin-bottom:36px}header .wrap{padding-bottom:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.brand{font-family:system-ui,sans-serif;font-size:1.4rem;font-weight:700;color:#fff;text-decoration:none}.brand span{color:#F97316}nav a{color:#D6E4F0;margin-left:16px;font-size:.95rem}h1,h2{font-family:system-ui,sans-serif;line-height:1.15}h1{font-size:clamp(2rem,5vw,2.9rem)}h2{margin-top:36px}.lede{color:#47596B;font-size:1.12rem}.card{background:#fff;border:1px solid #D9E3EC;border-radius:14px;padding:20px;margin:18px 0}.calc label{display:block;margin:12px 0 4px;font-weight:600}.calc input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #B9CCDD;border-radius:8px;font-size:1rem;background:#FFFFFF}.out{font-size:1.25rem;font-weight:800;color:#07182B}.buy{display:inline-block;background:#0E3A5D;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #D9E3EC;padding:10px;text-align:left}small{color:#47596B}a{color:#0E3A5D}footer{color:#47596B;font-size:.92rem;margin-top:44px}
+/* §9.4 PlainTools design 2026-12-25: deep-navy facade + white cards + bright-orange CTA */
+:root{
+  --navy-950:#07182B; --navy-800:#0E3A5D; --navy-ink:#0A1F33;
+  --orange:#F97316; --orange-text:#C2410C; --orange-soft:#FDEBD9;
+  --paper:#F2F6FA; --card:#FFFFFF; --ink:#14243A; --muted:#47596B;
+  --line:#D9E3EC; --mist:#D6E4F0; --cell:#FFF3B8; --radius:16px;
+  --green:#0E3A5D; --green-dark:#07182B; --amber:#F97316; --amber-soft:#FDEBD9; --yellow:#FFF3B8;
+  --grad-navy:linear-gradient(135deg,#07182B 0%,#0A2A47 55%,#0E3A5D 100%);
+  --glow:radial-gradient(560px 320px at 88% -10%,rgba(249,115,22,.28),transparent 60%);
+  --shadow-card:0 10px 30px rgba(7,24,43,.12);
+  --motion-instant:80ms; --motion-fast:150ms; --motion-base:250ms; --motion-slow:400ms;
+  --ease-out:cubic-bezier(.05,.7,.1,1); --ease-in:cubic-bezier(.3,0,.8,.15);
+  --ease-state:cubic-bezier(.2,0,0,1); --ease-spring:cubic-bezier(.34,1.4,.64,1);
+}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,h3,.brand,.top a{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.topbar,.top,.how,footer{background:var(--glow),var(--grad-navy);color:var(--mist)}
+.topbar nav a,footer a{color:var(--mist)}footer{padding:20px 24px;border-radius:14px}
+.brand span{color:var(--orange)}
+.hero{background:var(--glow),var(--grad-navy);color:#fff}
+.hero h1{color:#fff}.hero h1 em{color:#fff;box-shadow:inset 0 -0.16em 0 var(--orange)}
+.hero .lede{color:var(--mist)}.hero .eyebrow{color:var(--orange)}
+.hero .trust-row{color:var(--mist);border-top-color:rgba(214,228,240,.35)}
+.hero .trust-row b{color:#fff}
+.hero .btn{background:var(--orange);border-color:var(--orange);color:var(--navy-ink)}
+.hero .btn:hover{background:#EA580C}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-note{background:var(--card);color:var(--ink);box-shadow:var(--shadow-card)}
+.hero-note b{color:var(--orange-text)}
+.catnav{background:rgba(242,246,250,.96)}
+.card,.tier,.trust div,details,.refline,figure .scroll{background:var(--card);box-shadow:var(--shadow-card)}
+.card{border-top:3px solid transparent}.card:hover{border-top-color:var(--orange);box-shadow:0 14px 34px rgba(7,24,43,.16)}
+.card:has(img.proof){border:2px solid var(--navy-800)}
+.card:has(img.proof) .tag{background:var(--navy-800);color:#fff}
+.tag{background:var(--orange-soft);color:var(--orange-text)}
+.buy{background:var(--orange);color:var(--navy-ink);transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.buy:hover{background:#EA580C;color:var(--navy-ink)}
+.buy:active,.btn:active{transform:scale(.97)}
+.btn{transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.badge{background:var(--orange);color:var(--navy-ink)}
+.tier.featured{border:2px solid var(--orange);box-shadow:var(--shadow-card)}
+th{background:var(--navy-800);color:#fff}
+a{color:var(--navy-800)}
+.eyebrow{color:var(--orange-text)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.price{font-variant-numeric:tabular-nums}
+.cell-demo{color:var(--navy-ink)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+img,table{max-width:100%}@media(max-width:480px){table{display:block;overflow-x:auto}}
+</style>
+<script data-goatcounter="https://plaintools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my Airbnb payout the same as my profit?", "acceptedAnswer": {"@type": "Answer", "text": "No. The payout is what the platform sends you after its own deductions. Profit is what is left after the costs the platform never sees: cleaner pay, supplies, laundry, restock, maintenance and your own time. Hosts who track only payouts routinely overstate how well a listing is doing."}}, {"@type": "Question", "name": "How should cleaning fees be counted?", "acceptedAnswer": {"@type": "Answer", "text": "On their own line, both ways. Cleaning fees collected from guests are income; what you pay the cleaner is an expense. If the two match, they cancel out visibly. If you keep a margin on the cleaning fee \u2014 or top it up \u2014 that difference is real profit or real cost and should show in the numbers."}}, {"@type": "Question", "name": "What is RevPAR and why count empty nights?", "acceptedAnswer": {"@type": "Answer", "text": "RevPAR is room revenue divided by all available nights, booked or not. ADR (average nightly rate) only looks at booked nights, so a high rate with low occupancy can look great while the listing earns little. RevPAR keeps empty nights in the picture, which is the honest comparison between listings and months."}}]}</script></head><body>
+<header><div class="wrap"><a class="brand" href="index.html">Plain<span>Tools</span></a><nav><a href="index.html">All kits</a><a href="str-host-kit.html">STR Host Kit</a> · <a href="house-cleaning-pricing-guide.html">Pricing house cleaning</a> · <a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap"><h1>Airbnb profit tracker maths: a payout is not profit.</h1><p class="lede">For short-term rental hosts who know their payouts by heart but not what a listing actually keeps. One free check, the formula behind it, and how to count cleaning fees without fooling yourself.</p>
+<div class="card calc"><h2 style="margin-top:0">Free check: what did this listing really keep?</h2>
+<p>Enter one listing for one month. Room revenue plus cleaning fees collected, minus every expense — that is the number to compare against your mortgage, rent or next price change.</p>
+<label>Nights booked <input id="nights" type="number" value="12" min="0" step="1"></label>
+<label>Average nightly rate, before platform fees ($) <input id="adr" type="number" value="120" min="0" step="1"></label>
+<label>Cleaning fees collected from guests ($) <input id="cleanfee" type="number" value="240" min="0" step="1"></label>
+<label>Total expenses: cleaner pay, supplies, platform and other costs ($) <input id="exp" type="number" value="390" min="0" step="1"></label>
+<label>Nights available in the month <input id="avail" type="number" value="30" min="0" step="1"></label>
+<p class="out" id="out" aria-live="polite"></p><p><small>Runs in your browser. Nothing is sent or stored. Sample numbers pre-filled — replace them with your own.</small></p></div>
+<h2>The formula</h2>
+<p><b>Room revenue = nights booked × average nightly rate</b></p>
+<p><b>Net profit = room revenue + cleaning fees collected − total expenses</b></p>
+<p><b>RevPAR = room revenue ÷ nights available</b> (empty nights included)</p>
+<p>Worked example (sample): 12 nights booked at $120 is $1,440 of room revenue. Add $240 of cleaning fees collected (4 stays at $60) and subtract $390 of expenses — $240 cleaner pay, $60 supplies and laundry, $90 platform and other costs — and the listing kept <b>$1,290</b>, or $107.50 per booked night. Occupancy was 12 of 30 nights (40%), so RevPAR is $1,440 ÷ 30 = <b>$48</b>. Note the cleaning fee in this sample passes straight through: $240 collected, $240 paid to the cleaner. It is neither profit nor loss — but only if you record both sides.</p>
+<h2>Payout vs profit: where the gap hides</h2>
+<table><tr><th>Line</th><th>In the payout?</th><th>In profit?</th></tr>
+<tr><td>Room revenue</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Cleaning fees collected</td><td>Yes</td><td>Yes — and cleaner pay goes out again below</td></tr>
+<tr><td>Platform fees</td><td>Already deducted</td><td>Count once, in expenses</td></tr>
+<tr><td>Cleaner pay, supplies, laundry, restock</td><td>No</td><td>Yes — this is the gap</td></tr>
+<tr><td>Maintenance, damage, your own hours</td><td>No</td><td>Yes, or the listing looks better than it is</td></tr></table>
+<p>In the sample above, a payout-style view (room revenue plus cleaning fees, minus only the $90 platform cost) shows $1,590. Real profit is $1,290. The $300 difference is cleaner pay and supplies — invisible until you write expenses down per listing, per month.</p>
+<h2>Three habits that keep the number honest</h2>
+<ol><li>Record cleaning fees collected and cleaner pay as separate lines, never netted off in your head.</li>
+<li>Count empty nights: compare months and listings on RevPAR and net profit, not on nightly rate alone.</li>
+<li>Close the month per listing. A strong listing quietly carrying a weak one is the most common surprise in a two-property portfolio.</li></ol>
+<h2>Track every listing the same way</h2>
+<p>This page checks one month. The <a href="str-host-kit.html">STR Host Kit</a> (from US$10 one-time — Starter US$10, Complete US$20, Complete Plus US$30; Excel &amp; Google Sheets) works out occupancy, ADR, RevPAR and net profit from your bookings in every edition, adds turnovers, cleaner pay and restock tracking in Complete, and profit by property with guest messages in Complete Plus. Order by email from the kit page; every edition carries a 30-day unconditional refund.</p>
+<p><a class="buy" href="str-host-kit.html">See the STR Host Kit — from US$10</a></p>
+<h2>Questions</h2>
+<details><summary>Is my Airbnb payout the same as my profit?</summary><p>No. The payout is what the platform sends you after its own deductions. Profit is what is left after the costs the platform never sees: cleaner pay, supplies, laundry, restock, maintenance and your own time. Hosts who track only payouts routinely overstate how well a listing is doing.</p></details>
+<details><summary>How should cleaning fees be counted?</summary><p>On their own line, both ways. Cleaning fees collected from guests are income; what you pay the cleaner is an expense. If the two match, they cancel out visibly. If you keep a margin on the cleaning fee — or top it up — that difference is real profit or real cost and should show in the numbers.</p></details>
+<details><summary>What is RevPAR and why count empty nights?</summary><p>RevPAR is room revenue divided by all available nights, booked or not. ADR (average nightly rate) only looks at booked nights, so a high rate with low occupancy can look great while the listing earns little. RevPAR keeps empty nights in the picture, which is the honest comparison between listings and months.</p></details>
+<p><small>Not affiliated with Airbnb or Vrbo.</small></p><footer><p>PlainTools — one-time Excel &amp; Google Sheets kits, no subscription. Questions: <a href="mailto:zjwlycy@gmail.com">zjwlycy@gmail.com</a>. See <a href="refund.html">refund policy</a> (30-day unconditional refund, no questions asked).</p></footer></main>
+<script>function calc(){var n=+document.getElementById('nights').value||0,adr=+document.getElementById('adr').value||0,cf=+document.getElementById('cleanfee').value||0,e=+document.getElementById('exp').value||0,av=+document.getElementById('avail').value||0;var o=document.getElementById('out');if(n<=0){o.textContent='Enter nights booked to see the result.';return}if(av>0&&n>av){o.textContent='Nights booked cannot exceed nights available — check those two numbers.';return}var room=n*adr,net=room+cf-e,per=net/n;var occ=av>0?(n/av*100):0,rev=av>0?room/av:0;o.textContent='Room revenue: $'+room.toFixed(2)+'. Net profit: $'+net.toFixed(2)+' ($'+per.toFixed(2)+' per booked night). '+(av>0?'Occupancy '+occ.toFixed(0)+'%, RevPAR $'+rev.toFixed(2)+'. ':'')+(net>0?'That is what the listing kept \u2014 compare it with the payout, not instead of it.':'This month lost money once expenses are counted.')}document.querySelectorAll('.calc input').forEach(function(i){i.addEventListener('input',calc)});calc();</script></body></html>
