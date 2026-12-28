@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daycare Late Pickup Fee: How Much to Charge (Free Check)</title><meta name="description" content="Work out what unpaid late-pickup minutes cost per month and word a per-minute, flat or block fee policy. Free in-browser check for home daycare providers."><link rel="canonical" href="https://tryplaintools.com/home-daycare-late-pickup-fee-guide.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Daycare Late Pickup Fee: How Much to Charge (Free Check)"><meta property="og:description" content="Work out what unpaid late-pickup minutes cost per month and word a per-minute, flat or block fee policy. Free in-browser check for home daycare providers."><meta property="og:url" content="https://tryplaintools.com/home-daycare-late-pickup-fee-guide.html"><meta property="og:image" content="https://tryplaintools.com/assets/inside-home-daycare.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Daycare Late Pickup Fee: How Much to Charge (Free Check)", "author": {"@type": "Organization", "name": "PlainTools"}, "mainEntityOfPage": "https://tryplaintools.com/home-daycare-late-pickup-fee-guide.html"}</script><style>body{margin:0;background:#F2F6FA;color:#14243A;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:17px;line-height:1.6}.wrap{max-width:860px;margin:0 auto;padding:0 20px 56px}header{background:#07182B;color:#D6E4F0;padding:14px 0;margin-bottom:36px}header .wrap{padding-bottom:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.brand{font-family:system-ui,sans-serif;font-size:1.4rem;font-weight:700;color:#fff;text-decoration:none}.brand span{color:#F97316}nav a{color:#D6E4F0;margin-left:16px;font-size:.95rem}h1,h2{font-family:system-ui,sans-serif;line-height:1.15}h1{font-size:clamp(2rem,5vw,2.9rem)}h2{margin-top:36px}.lede{color:#47596B;font-size:1.12rem}.card{background:#fff;border:1px solid #D9E3EC;border-radius:14px;padding:20px;margin:18px 0}.calc label{display:block;margin:12px 0 4px;font-weight:600}.calc input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #B9CCDD;border-radius:8px;font-size:1rem;background:#FFFFFF}.out{font-size:1.25rem;font-weight:800;color:#07182B}.buy{display:inline-block;background:#0E3A5D;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #D9E3EC;padding:10px;text-align:left}small{color:#47596B}a{color:#0E3A5D}footer{color:#47596B;font-size:.92rem;margin-top:44px}
+/* §9.4 PlainTools design 2026-12-25: deep-navy facade + white cards + bright-orange CTA */
+:root{
+  --navy-950:#07182B; --navy-800:#0E3A5D; --navy-ink:#0A1F33;
+  --orange:#F97316; --orange-text:#C2410C; --orange-soft:#FDEBD9;
+  --paper:#F2F6FA; --card:#FFFFFF; --ink:#14243A; --muted:#47596B;
+  --line:#D9E3EC; --mist:#D6E4F0; --cell:#FFF3B8; --radius:16px;
+  --green:#0E3A5D; --green-dark:#07182B; --amber:#F97316; --amber-soft:#FDEBD9; --yellow:#FFF3B8;
+  --grad-navy:linear-gradient(135deg,#07182B 0%,#0A2A47 55%,#0E3A5D 100%);
+  --glow:radial-gradient(560px 320px at 88% -10%,rgba(249,115,22,.28),transparent 60%);
+  --shadow-card:0 10px 30px rgba(7,24,43,.12);
+  --motion-instant:80ms; --motion-fast:150ms; --motion-base:250ms; --motion-slow:400ms;
+  --ease-out:cubic-bezier(.05,.7,.1,1); --ease-in:cubic-bezier(.3,0,.8,.15);
+  --ease-state:cubic-bezier(.2,0,0,1); --ease-spring:cubic-bezier(.34,1.4,.64,1);
+}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,h3,.brand,.top a{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.01em}
+.topbar,.top,.how,footer{background:var(--glow),var(--grad-navy);color:var(--mist)}
+.topbar nav a,footer a{color:var(--mist)}footer{padding:20px 24px;border-radius:14px}
+.brand span{color:var(--orange)}
+.hero{background:var(--glow),var(--grad-navy);color:#fff}
+.hero h1{color:#fff}.hero h1 em{color:#fff;box-shadow:inset 0 -0.16em 0 var(--orange)}
+.hero .lede{color:var(--mist)}.hero .eyebrow{color:var(--orange)}
+.hero .trust-row{color:var(--mist);border-top-color:rgba(214,228,240,.35)}
+.hero .trust-row b{color:#fff}
+.hero .btn{background:var(--orange);border-color:var(--orange);color:var(--navy-ink)}
+.hero .btn:hover{background:#EA580C}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-note{background:var(--card);color:var(--ink);box-shadow:var(--shadow-card)}
+.hero-note b{color:var(--orange-text)}
+.catnav{background:rgba(242,246,250,.96)}
+.card,.tier,.trust div,details,.refline,figure .scroll{background:var(--card);box-shadow:var(--shadow-card)}
+.card{border-top:3px solid transparent}.card:hover{border-top-color:var(--orange);box-shadow:0 14px 34px rgba(7,24,43,.16)}
+.card:has(img.proof){border:2px solid var(--navy-800)}
+.card:has(img.proof) .tag{background:var(--navy-800);color:#fff}
+.tag{background:var(--orange-soft);color:var(--orange-text)}
+.buy{background:var(--orange);color:var(--navy-ink);transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.buy:hover{background:#EA580C;color:var(--navy-ink)}
+.buy:active,.btn:active{transform:scale(.97)}
+.btn{transition:background var(--motion-fast) var(--ease-state),transform var(--motion-instant) var(--ease-state)}
+.badge{background:var(--orange);color:var(--navy-ink)}
+.tier.featured{border:2px solid var(--orange);box-shadow:var(--shadow-card)}
+th{background:var(--navy-800);color:#fff}
+a{color:var(--navy-800)}
+.eyebrow{color:var(--orange-text)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.price{font-variant-numeric:tabular-nums}
+.cell-demo{color:var(--navy-ink)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+img,table{max-width:100%}@media(max-width:480px){table{display:block;overflow-x:auto}}
+</style>
+<script data-goatcounter="https://plaintools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should a home daycare late pickup fee be?", "acceptedAnswer": {"@type": "Answer", "text": "Enough that the minutes after closing are paid, stated in the signed agreement. Common structures are per-minute, a flat fee, or per-15-minute blocks. In the sample here, 15 minutes twice a week at $1 a minute is $130 a month \u2014 the point is to see your own number before you pick the rate. Check your state licensing rules; this page is business maths, not legal advice."}}, {"@type": "Question", "name": "Should there be a grace period?", "acceptedAnswer": {"@type": "Answer", "text": "A short written grace period (for example 5 minutes) covers traffic and clock differences and makes the fee easier to enforce after it. Define when the clock starts \u2014 at the door, or child out the door \u2014 and apply it identically to every family."}}, {"@type": "Question", "name": "Per minute, flat fee or blocks?", "acceptedAnswer": {"@type": "Answer", "text": "Per minute is the most proportional and the easiest to explain; blocks are simpler to record; a flat fee is simplest but charges 2 minutes the same as 30. Pick one method, write it down, and do not mix methods family by family."}}, {"@type": "Question", "name": "What if late pickup keeps happening?", "acceptedAnswer": {"@type": "Answer", "text": "The fee pays for minutes; it does not fix a schedule that no longer fits. Write the repeat step into the policy \u2014 for example, after three late pickups in a month you meet to change the contracted hours \u2014 so the conversation is planned, not personal."}}]}</script></head><body>
+<header><div class="wrap"><a class="brand" href="index.html">Plain<span>Tools</span></a><nav><a href="index.html">All kits</a><a href="home-daycare-tuition-guide.html">Daycare tuition guide</a> · <a href="contact.html">Contact</a></nav></div></header>
+<main class="wrap"><h1>Daycare late pickup fee: pick one method, write it down, charge it every time.</h1><p class="lede">For home daycare providers whose closing time keeps sliding. One free check that shows what unpaid late minutes cost per month — and what each fee structure actually recovers.</p>
+<div class="card calc"><h2 style="margin-top:0">Free check: what do late pickups cost you?</h2>
+<p>Sample numbers are pre-filled — replace them with your typical late minutes, how often they happen, and the fee you were about to write into your policy. The check values your after-closing time at your own hourly goal.</p>
+<label>Typical minutes late per late pickup <input id="lm" type="number" value="15" min="0" step="1"></label>
+<label>Late pickups per week (all families) <input id="lw" type="number" value="2" min="0" step="1"></label>
+<label>Grace period before fees start (minutes) <input id="gp" type="number" value="5" min="0" step="1"></label>
+<label>Fee you planned, per minute after grace ($) <input id="fm" type="number" value="1" min="0" step="0.25"></label>
+<label>What your time is worth after closing ($/hour) <input id="hr" type="number" value="20" min="0" step="1"></label>
+<p class="out" id="out" aria-live="polite"></p><p><small>Runs in your browser. Nothing is sent or stored. Sample inputs only — count two real weeks of pickup times before you set the policy.</small></p></div>
+<h2>The fee is small; the habit is not</h2>
+<p>Worked sample from the check above: 15 minutes late, twice a week, is about 2.2 unpaid hours a month — at a $20-an-hour value on your evening, roughly <b>$43 a month</b> of donated time, before the knock-on cost to your own family routine. A $1-per-minute fee after a 5-minute grace period charges $10 on each of those pickups, about $87 a month: more than the time value, which is the point — a fee that only repays the minutes is a cheap way to buy your evening, while a fee with some weight in it changes behaviour. Whatever you pick, the number belongs in the signed agreement before the first late pickup, not in a text message after the fifth.</p>
+<h2>Decide these five things before you write the policy</h2>
+<ul>
+<li><b>Closing time and the clock:</b> pickup by closing means at the door or child out the door with their things — say which, and whose clock counts.</li>
+<li><b>Grace period:</b> a few written minutes, identical for every family, or none. Unwritten grace becomes whatever each family assumes.</li>
+<li><b>One method:</b> per minute, flat fee, or per-15-minute blocks. Mixing methods by family is where fairness arguments start.</li>
+<li><b>When it is due:</b> added to the next tuition payment is simplest to track; due-at-pickup is simplest to forget.</li>
+<li><b>Repeat step:</b> after a stated number of late pickups in a month, you meet to change contracted hours. The fee pays for minutes; it cannot fix a schedule that no longer fits.</li>
+</ul>
+<div class="card"><p>Sample wording you can adapt: "We close at [6:00 p.m.]. Pickup after [6:05 p.m.] is charged [$1.00] per minute, added to your next tuition payment. If you know you will be late, please call or text as soon as you can. If late pickup happens more than [3] times in a month, we will meet to discuss your contracted hours."</p></div>
+<p><small>General business information, not legal advice: fee and disclosure rules vary by state, so check your licensing agency before you publish a policy.</small></p>
+<h2>Track fees where you track tuition</h2>
+<p>This page prices the policy. The <a href="home-daycare-kit.html">Home Daycare Kit</a> (from US$13 one-time — Starter US$13, Complete US$20, Complete Plus US$27; Excel &amp; Google Sheets) keeps each family's tuition balance, late fees and payment log in one workbook, with handbook and contract forms in the higher editions. Order by email from the kit page; every edition carries a 30-day unconditional refund.</p>
+<p><a class="buy" href="home-daycare-kit.html">See the Home Daycare Kit</a></p>
+<h2>Related free check</h2><p>See the full family balance, not just the late fee, with <a href="home-daycare-tuition-guide.html">how to work out a home daycare family's tuition balance</a>.</p>
+<script>function calc(){var g=function(id){return +document.getElementById(id).value||0};var lm=g('lm'),lw=g('lw'),gp=g('gp'),fm=g('fm'),hr=g('hr');var o=document.getElementById('out');var weeks=52/12;var unpaidH=lm*lw*weeks/60;var feeEach=Math.max(lm-gp,0)*fm;var feeMo=feeEach*lw*weeks;o.textContent='Late pickups take about '+unpaidH.toFixed(1)+' hours a month after closing (worth $'+(unpaidH*hr).toFixed(0)+' at your rate). Your fee charges $'+feeEach.toFixed(2)+' per late pickup, about $'+feeMo.toFixed(0)+' a month if nothing changes.'}document.querySelectorAll('.calc input').forEach(function(i){i.addEventListener('input',calc)});calc();</script>
+<p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Ftryplaintools.com%2Fhome-daycare-late-pickup-fee-guide.html&amp;media=https%3A%2F%2Ftryplaintools.com%2Fassets%2Finside-home-daycare.png&amp;description=Daycare+late+pickup+fee%3A+what+unpaid+late+minutes+cost+per+month+and+how+to+word+the+policy.+Free+check+for+home+daycare+providers." target="_blank" rel="noopener">Save this guide on Pinterest</a></p>
+<h2>Questions</h2>
+<details><summary>How much should a home daycare late pickup fee be?</summary><p>Enough that the minutes after closing are paid, stated in the signed agreement. Common structures are per-minute, a flat fee, or per-15-minute blocks. In the sample here, 15 minutes twice a week at $1 a minute is $130 a month — the point is to see your own number before you pick the rate. Check your state licensing rules; this page is business maths, not legal advice.</p></details><details><summary>Should there be a grace period?</summary><p>A short written grace period (for example 5 minutes) covers traffic and clock differences and makes the fee easier to enforce after it. Define when the clock starts — at the door, or child out the door — and apply it identically to every family.</p></details><details><summary>Per minute, flat fee or blocks?</summary><p>Per minute is the most proportional and the easiest to explain; blocks are simpler to record; a flat fee is simplest but charges 2 minutes the same as 30. Pick one method, write it down, and do not mix methods family by family.</p></details><details><summary>What if late pickup keeps happening?</summary><p>The fee pays for minutes; it does not fix a schedule that no longer fits. Write the repeat step into the policy — for example, after three late pickups in a month you meet to change the contracted hours — so the conversation is planned, not personal.</p></details>
+<p class="email-fallback">Questions before you order? Email <a href="mailto:zjwlycy@gmail.com?subject=Question%3A%20Home%20Daycare%20Kit&amp;body=Hi%20PlainTools%2C%0AI%27d%20like%20to%20order%20this%20kit.%20Please%20send%20the%20payment%20link.%0AName%3A%0AQuestion%20(optional)%3A">zjwlycy@gmail.com</a> — we reply within 1 business day. No mail app? Copy the address: <b>zjwlycy@gmail.com</b>.</p><p><b>Try the sheet free:</b> download the home daycare Starter workbook with its sample rows, no email needed — <a href="home-daycare-kit.html#free-sample">get the free sample (.xlsx)</a> and run your own numbers before paying anything.</p>
+<footer><p>PlainTools — one-time Excel &amp; Google Sheets kits, no subscription. Questions: <a href="mailto:zjwlycy@gmail.com">zjwlycy@gmail.com</a>. See <a href="refund.html">refund policy</a> (30 days, no questions asked).</p></footer></main>
+<script>(function(){var q=new URLSearchParams(location.search);var t=["utm_source","utm_medium","utm_campaign","utm_content"].filter(function(k){return q.get(k)}).map(function(k){return k+"="+q.get(k)}).join(" ");if(!t)return;document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){var h=a.getAttribute("href");if(h.indexOf("body=")>-1){a.setAttribute("href",h+"%0A"+encodeURIComponent("Campaign: "+t))}else{a.setAttribute("href",h+(h.indexOf("?")>-1?"&":"?")+"body="+encodeURIComponent("Campaign: "+t))}});})();</script></body></html>
