@@ -59,9 +59,9 @@ a{color:var(--navy-800)}
 img,table{max-width:100%}@media(max-width:480px){table{display:block;overflow-x:auto}}
 nav[aria-label="Breadcrumb"] a{color:#0E3A5D}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pet Sitter Rate Checker","description":"Free calculator: what a pet-sitting price really pays per hour.","url":"https://tryplaintools.com/pet-rate-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tryplaintools.com/"}, {"@type": "ListItem", "position": 2, "name": "Pet Sitter Rate Checker — what does your price really pay per hour? (Free)", "item": "https://tryplaintools.com/pet-rate-checker.html"}]}</script><style id="share-css">.share-bar{margin:1rem 0}.share-bar button{margin:.15rem .3rem .15rem 0;padding:.45rem .8rem;border-radius:.5rem;cursor:pointer;min-height:44px}
 body.embed-mode header,body.embed-mode footer,body.embed-mode nav,body.embed-mode .related-guides{display:none}
-@media print{header,footer,nav,.share-bar,.related-guides,.email-fallback{display:none!important}body{background:#fff}}</style></head>
+@media print{header,footer,nav,.share-bar,.related-guides,.email-fallback,.pin-save{display:none!important}body{background:#fff}}</style></head>
 <body><main><nav aria-label="Breadcrumb" style="font-size:.9rem;margin:14px 0 0"><a href="index.html">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Pet Sitter Rate Checker — what does your price really pay per hour? (Free)</span></nav>
-<h1>What does your pet-sitting price <em>really</em> pay per hour?</h1><p class="updated-line" style="color:#47596B;font-size:.92rem;margin:6px 0 0">Updated 2026-12-29 · PlainTools</p>
+<h1>What does your pet-sitting price <em>really</em> pay per hour?</h1><p><small>Free, no signup — runs in your browser, about a minute.</small></p><p class="updated-line" style="color:#47596B;font-size:.92rem;margin:6px 0 0">Updated 2026-12-29 · PlainTools</p>
 <p>A $25 walk is not $25 an hour once travel, messages and key handovers count. Put your real numbers in — nothing is sent anywhere, it calculates on this page.</p>
 <div class="card">
 <label>Visit / walk minutes <input id="visit" type="number" value="60" min="1"></label>
@@ -73,7 +73,7 @@ body.embed-mode header,body.embed-mode footer,body.embed-mode nav,body.embed-mod
 </div>
 <div class="card" aria-live="polite">
 <p>Your current price really pays:</p><div class="big" id="real">$14.67 / hour</div>
-<p id="verdict"></p><div class="share-bar" id="share-bar"><p><b>Keep or share this result</b> <small>(your numbers stay in your browser)</small></p><p>
+<p id="verdict"></p><div class="share-bar" id="share-bar"><p><b>Keep or share this result</b> <small>(nothing is sent unless you share it)</small></p><p>
 <button type="button" data-share="copy-result">Copy result</button>
 <button type="button" data-share="copy-link">Copy link with my numbers</button>
 <button type="button" data-share="email-myself">Email myself</button>
@@ -92,7 +92,7 @@ Holiday / weekend version: <strong id="holiday">$50.63</strong></p>
 <p><a href="mailto:zjwlycy@gmail.com?subject=Order%3A%20Pet%20Sitter%20%26%20Dog%20Walker%20Business%20Kit%20(US%2420)" style="display:inline-block;background:#0E3A5D;color:#fff;font-weight:700;padding:13px 24px;border-radius:9px;text-decoration:none" data-goatcounter-click="email-click-pet-rate-checker" data-goatcounter-no-session="1">Order the full kit by email — US$20</a></p>
 <small>We reply with payment instructions; your file is sent digitally once payment is confirmed. This free checker stays free. Covered by our 30-day money-back guarantee — full refund, no questions asked (see the <a href="refund.html">refund policy</a>). AI-assisted content, formulas checked before listing.</small></div>
 <p><small>PlainTools · Free tool, no sign-up · Your numbers never leave your browser.</small></p>
-<p><small><a href="index.html">← All PlainTools kits</a></small></p></main><script>
+<p><small><a href="index.html">← All PlainTools kits</a></small></p><p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=https%3A%2F%2Ftryplaintools.com%2Fpet-rate-checker.html&amp;description=Pet+sitter+rate+checker%3A+price+visits+by+minutes%2C+drive+and+supplies.+Free+check%2C+no+signup." target="_blank" rel="noopener">Save this checker on Pinterest</a></p></main><script>
 const $=id=>document.getElementById(id);
 function calc(){const v=+$('visit').value||0,t=+$('travel').value||0,c=+$('cost').value||0,p=+$('price').value||0,w=+$('want').value||0,u=+$('uplift').value||0;
 const mins=v+t; if(mins<=0)return;
@@ -125,6 +125,6 @@ else if(a==='embed'){var code='<iframe src="'+location.origin+location.pathname+
 // restore inputs from hash (numbers stay in browser, never sent to server)
 if(location.hash.length>1){var q=new URLSearchParams(location.hash.slice(1));var changed=false;
 inputs().forEach(function(i){if(q.has(i.id)){i.value=q.get(i.id);changed=true}});
-if(changed){inputs().forEach(function(i){i.dispatchEvent(new Event('input',{bubbles:true}))})}}
+if(changed){inputs().forEach(function(i){i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))})}}
 if(new URLSearchParams(location.search).get('embed')==='1'){document.body.classList.add('embed-mode')}
 })();</script></body></html>
